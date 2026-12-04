@@ -419,8 +419,11 @@ async function withRewrite<S extends Scene, T>(
       REWRITE_SHAPE,
     );
     console.warn(`[scene ${scene.index + 1}] Muse declined the ${step}; trying a rewritten scene: ${shot.visualPrompt}`);
-    await db.update(scenes).set(shot).where(eq(scenes.id, scene.id));
-    const rewritten = { ...scene, ...shot };
+    // Only the picture changes. The narration is the approved, fact-checked script: a rewrite
+    // once softened "about 30 quills in his legs, belly, face and mane" into "a few soft quills".
+    const visual = { visualPrompt: shot.visualPrompt, camera: shot.camera };
+    await db.update(scenes).set(visual).where(eq(scenes.id, scene.id));
+    const rewritten = { ...scene, ...visual };
     return { result: await run(rewritten), scene: rewritten };
   }
 }
