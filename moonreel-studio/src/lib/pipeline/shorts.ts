@@ -227,6 +227,7 @@ export async function renderShort(input: {
       "-map", "[a]",
       "-t", seconds.toFixed(3),
       "-c:v", "libx264",
+      "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
       "-preset", "medium",
       "-crf", "20",
       "-c:a", "aac",

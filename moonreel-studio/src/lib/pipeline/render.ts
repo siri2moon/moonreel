@@ -160,6 +160,7 @@ export async function renderFinal(input: {
     "-map", "[a]",
     ...(srtFile ? ["-map", `${srtInput}:s`] : []),
     "-c:v", "libx264",
+    "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
     "-preset", "medium",
     "-crf", "18",
     "-c:a", "aac",
@@ -311,6 +312,7 @@ export async function renderLoop(input: {
     "-map", "[v]",
     "-an",
     "-c:v", "libx264",
+    "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
     "-preset", "medium",
     "-crf", "18",
     "-movflags", "+faststart",
@@ -386,6 +388,7 @@ export async function renderSong(input: {
     "-map", "[v]",
     "-map", `${clips.length}:a`,
     "-c:v", "libx264",
+    "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
     "-preset", "medium",
     "-crf", "18",
     "-c:a", "aac",
