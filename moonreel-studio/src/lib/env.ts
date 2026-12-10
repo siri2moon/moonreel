@@ -4,6 +4,13 @@ import { z } from "zod";
 
 const schema = z.object({
   DATABASE_URL: z.string().min(1),
+  // pg-boss job schema. Machines that share one database but keep their files apart (each with
+  // its own STORAGE_DIR and worker) give each other a different schema, so a worker only picks up
+  // jobs queued on its own machine.
+  PGBOSS_SCHEMA: z
+    .string()
+    .regex(/^[a-z_][a-z0-9_]*$/)
+    .default("pgboss"),
   MUSE2API_BASE_URL: z.string().url().default("http://localhost:18610"),
   MUSE2API_KEY: z.string().min(1),
   MUSE_CONCURRENCY: z.coerce.number().int().min(1).max(4).default(1),

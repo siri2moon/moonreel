@@ -52,7 +52,7 @@ export interface ReelPostJob {
 const globalForBoss = globalThis as unknown as { boss?: Promise<PgBoss> };
 
 async function createBoss() {
-  const boss = new PgBoss(env().DATABASE_URL);
+  const boss = new PgBoss({ connectionString: env().DATABASE_URL, schema: env().PGBOSS_SCHEMA });
   boss.on("error", (err) => console.error("[pg-boss]", err));
   await boss.start();
   // Muse jobs are slow; give them room before pg-boss expires and retries them.
