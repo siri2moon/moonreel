@@ -67,7 +67,7 @@ const countSchema = z.object({
 // Tiny passers-by far behind the action are a normal park or street; they are not counted, so
 // a doubled cast member (always drawn at full size) still is.
 const QUESTION =
-  'Count the people, dogs and cats in this illustration that are clearly visible: in the foreground or middle ground, including partly cut-off ones. Do not count tiny figures far away in the background. Reply with JSON only: {"people": n, "dogs": n, "cats": n}';
+  'Count the people, dogs and cats in this illustration that are clearly visible: in the foreground or middle ground, including partly cut-off ones. Do not count tiny figures far away in the background. An animal wearing clothes, sitting or acting like a person is still a dog or a cat, not a person. Reply with JSON only: {"people": n, "dogs": n, "cats": n}';
 
 async function count(image: string) {
   const reply = await gatewayVision(QUESTION, [image]);
