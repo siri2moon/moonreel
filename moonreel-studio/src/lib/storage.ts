@@ -48,6 +48,9 @@ const MIME: Record<string, string> = {
   ".ogg": "audio/ogg",
   ".flac": "audio/flac",
   ".srt": "application/x-subrip",
+  ".vtt": "text/vtt; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
 };
 
 export function mimeOf(key: string) {

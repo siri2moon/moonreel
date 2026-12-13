@@ -1,0 +1,14 @@
+# Python dependencies of the reference video analyzer (services/video-analyzer).
+# Install into a virtual environment and point PYTHON_BIN at its interpreter:
+#
+#   python3 -m venv ~/.moonreel/analyzer-venv
+#   ~/.moonreel/analyzer-venv/bin/pip install -r services/video-analyzer/requirements.txt
+#   echo "PYTHON_BIN=$HOME/.moonreel/analyzer-venv/bin/python" >> .env
+#
+# Ranges follow the vendored rea-video's own pyproject.toml.
+numpy>=1.24,<3
+opencv-python-headless>=4.8,<5
+Pillow>=9.0
+videomd>=1.2,<2
+# Optional: OCR of burned-in captions. Also needs the tesseract binary (brew install tesseract).
+pytesseract>=0.3.10

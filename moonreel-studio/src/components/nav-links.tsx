@@ -1,6 +1,17 @@
 "use client";
 
-import { Compass, LayoutDashboard, Plus, Users } from "lucide-react";
+import {
+  Clapperboard,
+  Compass,
+  Cpu,
+  Dna,
+  Film,
+  LayoutDashboard,
+  Plus,
+  ScanSearch,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
@@ -16,13 +27,17 @@ const items: {
   { href: "/", label: "overview", icon: LayoutDashboard, match: (p: string) => p === "/" || (p.startsWith("/projects/") && p !== "/projects/new") },
   { href: "/projects/new", label: "newVideo", icon: Plus, match: (p: string) => p === "/projects/new" },
   { href: "/characters", label: "characters", icon: Users, match: (p: string) => p.startsWith("/characters") },
+  { href: "/intelligence", label: "intelligence", icon: ScanSearch, match: (p: string) => p.startsWith("/intelligence") },
+  { href: "/dna", label: "dnaLibrary", icon: Dna, match: (p: string) => p.startsWith("/dna") },
+  { href: "/director", label: "directorStudio", icon: Clapperboard, match: (p: string) => p.startsWith("/director") },
+  { href: "/providers", label: "promptProviders", icon: Cpu, match: (p: string) => p.startsWith("/providers") },
+  { href: "/postproduction", label: "postProduction", icon: Film, match: (p: string) => p.startsWith("/postproduction") },
+  { href: "/qa", label: "qaRelease", icon: ShieldCheck, match: (p: string) => p.startsWith("/qa") },
   { href: "/niches", label: "niches", icon: Compass, match: (p: string) => p.startsWith("/niches") },
 ];
 
 type Orientation = "vertical" | "horizontal";
 
-// usePathname is request data under Cache Components, so it streams in behind Suspense;
-// the fallback is the same menu without an active item.
 export function NavLinks({ orientation = "vertical" }: { orientation?: Orientation }) {
   return (
     <Suspense fallback={<NavList pathname={null} orientation={orientation} />}>

@@ -336,3 +336,15 @@ export type Scene = typeof scenes.$inferSelect;
 export type Short = typeof shorts.$inferSelect;
 export type NicheFormat = (typeof nicheFormatEnum.enumValues)[number];
 export type AspectRatio = (typeof aspectRatioEnum.enumValues)[number];
+
+export * from "./schema-intelligence";
+export * from "./schema-dna";
+export * from "./schema-director";
+
+export * from "./schema-generation";
+export * from "./schema-postproduction";
+export * from "./schema-qa";
+export * from "./schema-orchestration";
+export * from "./schema-deep-intelligence";
+export * from "./schema-hard-qc";
+export * from "./schema-security";

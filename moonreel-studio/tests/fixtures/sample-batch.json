@@ -1,0 +1,23 @@
+{
+  "campaignName": "Starter Multi-Genre Verification Batch",
+  "providerId": "muse2api",
+  "modelId": "muse-spark-v1.5",
+  "items": [
+    {
+      "title": "Stickman Thói Quen Đọc Sách",
+      "topic": "20 trang mỗi sáng tạo ra khác biệt gì sau một năm",
+      "aspectRatio": "9:16",
+      "priority": 10,
+      "dnaSlug": "stickman-b1-explainer",
+      "targetDurationSec": 30
+    },
+    {
+      "title": "Truyện Đêm Khuya Khóa Âm Thanh Gốc",
+      "topic": "Bức thư chưa mở trong ngăn kéo gỗ lim",
+      "aspectRatio": "16:9",
+      "priority": 7,
+      "dnaSlug": "audio-first-longform-story",
+      "targetDurationSec": 120
+    }
+  ]
+}

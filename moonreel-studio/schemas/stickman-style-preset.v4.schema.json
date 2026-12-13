@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel Stickman Style Engine Preset Schema v4.0",
+  "type": "object",
+  "properties": {
+    "styleId": {
+      "type": "string",
+      "minLength": 2
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 2
+    },
+    "version": {
+      "default": 1,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "engineGroup": {
+      "type": "string",
+      "enum": [
+        "MODEL_ENGINE_A",
+        "CODE_ENGINE_B",
+        "HYBRID"
+      ]
+    },
+    "isSystemCatalogue": {
+      "default": true,
+      "type": "boolean"
+    },
+    "parentStyleIds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hybridBlendRatio": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nameEn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nameVi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nameZh": {
+      "default": "",
+      "type": "string"
+    },
+    "characterGeometry": {
+      "type": "string",
+      "minLength": 10
+    },
+    "facialExpressions": {
+      "type": "string",
+      "minLength": 5
+    },
+    "colorScheme": {
+      "type": "object",
+      "properties": {
+        "backgroundHex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "primaryInkHex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accentColors": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbidTechnicalColorCodesInPrompt": {
+          "default": false,
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "backgroundHex",
+        "primaryInkHex",
+        "accentColors",
+        "forbidTechnicalColorCodesInPrompt",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "environmentTreatment": {
+      "type": "string",
+      "minLength": 10
+    },
+    "composition": {
+      "type": "string",
+      "minLength": 10
+    },
+    "animationBehavior": {
+      "type": "string",
+      "minLength": 10
+    },
+    "narrativeCompatibility": {
+      "type": "object",
+      "properties": {
+        "recommendedGenres": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suitableTopics": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supportedAspectRatios": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1"
+            ]
+          }
+        },
+        "typicalShotDurationSecRange": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "recommendedGenres",
+        "suitableTopics",
+        "supportedAspectRatios",
+        "typicalShotDurationSecRange"
+      ],
+      "additionalProperties": false
+    },
+    "motionRestrictions": {
+      "type": "object",
+      "properties": {
+        "maxPrincipalStateDwellSec": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "forbidLiquidMorphing": {
+          "default": true,
+          "type": "boolean"
+        },
+        "forbidScissorLegWalk": {
+          "default": false,
+          "type": "boolean"
+        },
+        "requireSinglePenStrokeQueue": {
+          "default": false,
+          "type": "boolean"
+        },
+        "lockedCameraRequired": {
+          "default": false,
+          "type": "boolean"
+        },
+        "prohibitedVisualTells": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "maxPrincipalStateDwellSec",
+        "forbidLiquidMorphing",
+        "forbidScissorLegWalk",
+        "requireSinglePenStrokeQueue",
+        "lockedCameraRequired",
+        "prohibitedVisualTells"
+      ],
+      "additionalProperties": false
+    },
+    "frozenCharacterAnchorPrompt": {
+      "type": "string",
+      "minLength": 15
+    },
+    "mandatoryNegativePrompt": {
+      "type": "string",
+      "minLength": 10
+    }
+  },
+  "required": [
+    "styleId",
+    "slug",
+    "version",
+    "engineGroup",
+    "isSystemCatalogue",
+    "parentStyleIds",
+    "hybridBlendRatio",
+    "nameEn",
+    "nameVi",
+    "nameZh",
+    "characterGeometry",
+    "facialExpressions",
+    "colorScheme",
+    "environmentTreatment",
+    "composition",
+    "animationBehavior",
+    "narrativeCompatibility",
+    "motionRestrictions",
+    "frozenCharacterAnchorPrompt",
+    "mandatoryNegativePrompt"
+  ],
+  "additionalProperties": false
+}

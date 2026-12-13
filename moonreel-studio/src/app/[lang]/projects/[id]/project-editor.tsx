@@ -72,6 +72,7 @@ import {
 } from "@/lib/scene-errors";
 import type { ProjectView } from "@/lib/views";
 import type { ReelPost, SocialPosts } from "@/db/schema";
+import { apiFetch } from "@/lib/client/api-fetch";
 
 const BUSY = new Set(["scripting", "producing", "rendering"]);
 const POLL_MS = 3_000;
@@ -222,7 +223,7 @@ export function ProjectEditor({ initial }: { initial: ProjectView }) {
     let alive = true;
     const timer = setInterval(async () => {
       try {
-        const res = await fetch(`/api/projects/${view.id}`, { cache: "no-store" });
+        const res = await apiFetch(`/api/projects/${view.id}`, { cache: "no-store" });
         if (!res.ok || !alive) return;
         const next = (await res.json()) as ProjectView;
         if (statusRef.current === "scripting" && next.status !== "scripting") {
@@ -251,7 +252,7 @@ export function ProjectEditor({ initial }: { initial: ProjectView }) {
 
   /** Fetches the project again right away, e.g. after queueing work the poll should pick up. */
   const refresh = async () => {
-    const res = await fetch(`/api/projects/${view.id}`, { cache: "no-store" });
+    const res = await apiFetch(`/api/projects/${view.id}`, { cache: "no-store" });
     if (res.ok) setView((await res.json()) as ProjectView);
   };
 

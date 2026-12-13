@@ -1,5 +1,5 @@
 // Temporary: requeues a project's unfinished scenes, spaced gapSeconds apart (delete after use).
-import { and, asc, eq, ne } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { scenes } from "@/db/schema";
 import { getBoss, QUEUES, type SceneProduceJob } from "@/lib/queue";

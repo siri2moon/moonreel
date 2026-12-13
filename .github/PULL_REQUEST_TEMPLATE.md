@@ -12,7 +12,7 @@
 
 ## Checklist
 
-- [ ] `pnpm typecheck`, `pnpm lint` and `pnpm build` pass (in `moonreel-studio/`)
+- [ ] `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` pass (in `moonreel-studio/`)
 - [ ] New UI text is in every dictionary (`src/i18n/dictionaries/`)
 - [ ] No database query runs inside a loop
 - [ ] Docs updated if behaviour or setup changed

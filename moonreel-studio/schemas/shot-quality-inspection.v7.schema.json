@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v7 17-Check Shot-Level Quality Inspection & Rejected Frame Evidence",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "7.0",
+      "type": "string",
+      "const": "7.0"
+    },
+    "inspectionId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "projectEvaluationId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "shotId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapterIndex": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "clipStorageKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "overallShotScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "epistemicConfidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "checks": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "characterIdentity",
+          "costume",
+          "anatomy",
+          "facialExpressions",
+          "environment",
+          "props",
+          "spatialRelationships",
+          "physicalContinuity",
+          "cameraBehavior",
+          "motionBehavior",
+          "lighting",
+          "visualStyle",
+          "aspectRatio",
+          "resolution",
+          "textArtifacts",
+          "unwantedWatermarks",
+          "audioDefects"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "checkKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "scoreRatio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "measuredValue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expectedThreshold": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measurementMethod": {
+            "type": "string",
+            "enum": [
+              "MEASURED_SIGNAL",
+              "OBSERVED_METADATA",
+              "HEURISTIC_ESTIMATE"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "failureCode": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "checkKey",
+          "passed",
+          "scoreRatio",
+          "measuredValue",
+          "expectedThreshold",
+          "measurementMethod",
+          "confidence",
+          "failureCode",
+          "detail"
+        ],
+        "additionalProperties": false
+      },
+      "required": [
+        "characterIdentity",
+        "costume",
+        "anatomy",
+        "facialExpressions",
+        "environment",
+        "props",
+        "spatialRelationships",
+        "physicalContinuity",
+        "cameraBehavior",
+        "motionBehavior",
+        "lighting",
+        "visualStyle",
+        "aspectRatio",
+        "resolution",
+        "textArtifacts",
+        "unwantedWatermarks",
+        "audioDefects"
+      ]
+    },
+    "rejectedFrames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shotId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestampSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "frameIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "failureCode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "frameStorageKey": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "shotId",
+          "timestampSec",
+          "frameIndex",
+          "failureCode",
+          "reason",
+          "frameStorageKey"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "inspectionId",
+    "projectEvaluationId",
+    "shotId",
+    "chapterIndex",
+    "clipStorageKey",
+    "passed",
+    "overallShotScore",
+    "epistemicConfidence",
+    "checks",
+    "rejectedFrames",
+    "createdAt"
+  ],
+  "additionalProperties": false
+}

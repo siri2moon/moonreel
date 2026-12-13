@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "sourceReferenceHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "genreSlug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "productionMethodMix": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "live_action",
+          "ai_video",
+          "avatar",
+          "cg_3d",
+          "code_render",
+          "screen_capture",
+          "still_motion",
+          "static_hold",
+          "anim_2d",
+          "stop_motion",
+          "film_footage",
+          "mixed"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "dials": {
+      "type": "object",
+      "properties": {
+        "clock": {
+          "type": "string",
+          "enum": [
+            "voice",
+            "music_grid",
+            "reads"
+          ]
+        },
+        "continuity": {
+          "type": "string",
+          "enum": [
+            "cut_on_beat",
+            "match_cut_chain",
+            "locked_camera_loop",
+            "morph_chain",
+            "chaptered"
+          ]
+        },
+        "register": {
+          "type": "string",
+          "enum": [
+            "cinematic_narrative",
+            "clean_premium",
+            "handmade_playful",
+            "editorial_documentary",
+            "kinetic"
+          ]
+        },
+        "textPolicy": {
+          "type": "string",
+          "enum": [
+            "subtitles_only",
+            "type_as_hero",
+            "in_world_keywords",
+            "no_text"
+          ]
+        }
+      },
+      "required": [
+        "clock",
+        "continuity",
+        "register",
+        "textPolicy"
+      ],
+      "additionalProperties": false
+    },
+    "temporalPacing": {
+      "type": "object",
+      "properties": {
+        "referenceDurationSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cutsPerMinute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "meanShotSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minShotSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxShotSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hookWindowSeconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 15
+        },
+        "heroPayoffRatio": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 0.98
+        },
+        "hasAccelerationRun": {
+          "type": "boolean"
+        },
+        "hasBreathHoldBeforePayoff": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "referenceDurationSeconds",
+        "cutsPerMinute",
+        "meanShotSeconds",
+        "minShotSeconds",
+        "maxShotSeconds",
+        "hookWindowSeconds",
+        "heroPayoffRatio",
+        "hasAccelerationRun",
+        "hasBreathHoldBeforePayoff"
+      ],
+      "additionalProperties": false
+    },
+    "cinematography": {
+      "type": "object",
+      "properties": {
+        "aspectRatio": {
+          "type": "string",
+          "enum": [
+            "9:16",
+            "16:9"
+          ]
+        },
+        "openingFraming": {
+          "type": "string",
+          "enum": [
+            "wide_establishing",
+            "medium_portrait",
+            "macro_detail",
+            "pov_first_person",
+            "graphic_canvas"
+          ]
+        },
+        "shotSizeDistribution": {
+          "type": "object",
+          "properties": {
+            "wide": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "medium": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "closeUp": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "wide",
+            "medium",
+            "closeUp"
+          ],
+          "additionalProperties": false
+        },
+        "allowedCameraMoves": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bannedVisualTells": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "subtitleBottomSafeZoneRatio": {
+          "default": 0.15,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.4
+        }
+      },
+      "required": [
+        "aspectRatio",
+        "openingFraming",
+        "shotSizeDistribution",
+        "allowedCameraMoves",
+        "bannedVisualTells",
+        "subtitleBottomSafeZoneRatio"
+      ],
+      "additionalProperties": false
+    },
+    "visualSystem": {
+      "type": "object",
+      "properties": {
+        "mediumDescriptor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixedCanvasHex": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paletteRoles": {
+          "type": "object",
+          "properties": {
+            "backgroundTone": {
+              "type": "string",
+              "minLength": 1
+            },
+            "primarySurface": {
+              "type": "string",
+              "minLength": 1
+            },
+            "singleAccentMeaning": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "backgroundTone",
+            "primarySurface",
+            "singleAccentMeaning"
+          ],
+          "additionalProperties": false
+        },
+        "lightingProfile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contrastProfile": {
+          "type": "string",
+          "enum": [
+            "high_key",
+            "low_key",
+            "balanced_natural",
+            "flat_graphic"
+          ]
+        }
+      },
+      "required": [
+        "mediumDescriptor",
+        "fixedCanvasHex",
+        "paletteRoles",
+        "lightingProfile",
+        "contrastProfile"
+      ],
+      "additionalProperties": false
+    },
+    "audioProfile": {
+      "type": "object",
+      "properties": {
+        "speechDutyCycle": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "targetWordsPerMinute": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 260
+        },
+        "bgmBpmRange": {
+          "anyOf": [
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targetIntegratedLufs": {
+          "default": -14,
+          "type": "number",
+          "minimum": -24,
+          "maximum": -9
+        },
+        "maxTruePeakDbtp": {
+          "default": -1,
+          "type": "number",
+          "maximum": 0
+        },
+        "bgmDuckUnderVoiceLinear": {
+          "default": 0.25,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "speechDutyCycle",
+        "targetWordsPerMinute",
+        "bgmBpmRange",
+        "targetIntegratedLufs",
+        "maxTruePeakDbtp",
+        "bgmDuckUnderVoiceLinear"
+      ],
+      "additionalProperties": false
+    },
+    "narrativeTopology": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "beatOrder": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "abstractRole": {
+            "type": "string",
+            "enum": [
+              "golden_hook",
+              "context_setup",
+              "assumption_disruption",
+              "escalation_beat",
+              "insider_mechanism",
+              "turn_silence",
+              "hero_payoff",
+              "open_question_or_cta"
+            ]
+          },
+          "durationShare": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "framingRole": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pacingNote": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "beatOrder",
+          "abstractRole",
+          "durationShare",
+          "framingRole",
+          "pacingNote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ipSanitizationAttestation": {
+      "type": "object",
+      "properties": {
+        "strippedCharacterNames": {
+          "type": "boolean",
+          "const": true
+        },
+        "strippedVerbatimDialogue": {
+          "type": "boolean",
+          "const": true
+        },
+        "strippedBrandIdentifiers": {
+          "type": "boolean",
+          "const": true
+        },
+        "noSourceMediaFramesRetainedInTemplate": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "strippedCharacterNames",
+        "strippedVerbatimDialogue",
+        "strippedBrandIdentifiers",
+        "noSourceMediaFramesRetainedInTemplate"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "sourceReferenceHash",
+    "genreSlug",
+    "productionMethodMix",
+    "dials",
+    "temporalPacing",
+    "cinematography",
+    "visualSystem",
+    "audioProfile",
+    "narrativeTopology",
+    "ipSanitizationAttestation"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v6 Post-Production Resource Usage & A/V Sync Telemetry Report",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "6.0",
+      "type": "string",
+      "const": "6.0"
+    },
+    "renderJobId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "qualityProfile": {
+      "type": "string",
+      "enum": [
+        "PREVIEW_DRAFT",
+        "STANDARD_720P",
+        "MASTER_1080P"
+      ]
+    },
+    "aspectRatio": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ]
+    },
+    "outputWidth": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "outputHeight": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "chapterCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "regeneratedChaptersOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "wallTimeMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cpuUserMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cpuSystemMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "peakRssBytes": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "ffmpegPassCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "intermediateBytesWritten": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "finalOutputBytes": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "expectedDurationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "measuredVideoDurationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "measuredAudioDurationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "avSyncDriftSec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "measuredIntegratedLufs": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "measuredTruePeakDbtp": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "detectedSilenceCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "renderJobId",
+    "qualityProfile",
+    "aspectRatio",
+    "outputWidth",
+    "outputHeight",
+    "chapterCount",
+    "regeneratedChaptersOnly",
+    "wallTimeMs",
+    "cpuUserMs",
+    "cpuSystemMs",
+    "peakRssBytes",
+    "ffmpegPassCount",
+    "intermediateBytesWritten",
+    "finalOutputBytes",
+    "expectedDurationSec",
+    "measuredVideoDurationSec",
+    "measuredAudioDurationSec",
+    "avSyncDriftSec",
+    "measuredIntegratedLufs",
+    "measuredTruePeakDbtp",
+    "detectedSilenceCount",
+    "createdAt"
+  ],
+  "additionalProperties": false
+}

@@ -5,9 +5,10 @@ import { useRef, useState } from "react";
 import { Button, buttonClass } from "@/components/ui";
 import { useI18n } from "@/i18n/client";
 import { REFERENCE_EXTENSIONS } from "@/lib/reference-image";
+import { apiFetch } from "@/lib/client/api-fetch";
 
 async function upload(file: File) {
-  const res = await fetch(`/api/uploads/image?name=${encodeURIComponent(file.name)}`, { method: "POST", body: file });
+  const res = await apiFetch(`/api/uploads/image?name=${encodeURIComponent(file.name)}`, { method: "POST", body: file });
   const body = (await res.json().catch(() => ({}))) as { key?: string; error?: string };
   if (!res.ok || !body.key) throw new Error(body.error ?? `Upload failed (${res.status})`);
   return body.key;

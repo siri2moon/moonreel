@@ -10,7 +10,9 @@ services:
       POSTGRES_PASSWORD: moonreel
       POSTGRES_DB: moonreel
     ports:
-      - "5434:5432"
+      # Loopback only by default. Set MOONREEL_BIND_HOST (for example to a Tailscale IP) when
+      # another machine must reach this database.
+      - "${MOONREEL_BIND_HOST:-127.0.0.1}:5434:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
@@ -21,7 +23,7 @@ services:
     container_name: moonreel-muse2api
     restart: unless-stopped
     ports:
-      - "18610:18610"
+      - "${MOONREEL_BIND_HOST:-127.0.0.1}:18610:18610"
     environment:
       - MUSE2API_KEY=${MUSE2API_KEY:?set MUSE2API_KEY in .env}
       - MUSE2API_IMAGE_TIMEOUT=300

@@ -11,8 +11,26 @@ export const QUEUES = {
   projectShorts: "project-shorts",
   shortRender: "short-render",
   reelPost: "reel-post",
+  referenceAnalyze: "reference-analyze",
+  generationExecute: "generation-execute",
+  canonicalLifecycle: "canonical-production-lifecycle",
+  batchItemExecute: "batch-item-execute",
 } as const;
 
+export interface ReferenceAnalyzeJob {
+  analysisId: string;
+}
+export interface GenerationExecuteJob {
+  jobId: string;
+  lifecycleId?: string | null;
+}
+export interface CanonicalLifecycleJob {
+  lifecycleId: string;
+}
+export interface BatchItemExecuteJob {
+  batchId: string;
+  itemId: string;
+}
 export interface ScriptGenerateJob {
   projectId: string;
 }
@@ -51,10 +69,7 @@ export interface ReelPostJob {
 
 const globalForBoss = globalThis as unknown as { boss?: Promise<PgBoss> };
 
-async function createBoss() {
-  const boss = new PgBoss({ connectionString: env().DATABASE_URL, schema: env().PGBOSS_SCHEMA });
-  boss.on("error", (err) => console.error("[pg-boss]", err));
-  await boss.start();
+export async function ensureAllQueuesCreated(boss: PgBoss): Promise<void> {
   // Muse jobs are slow; give them room before pg-boss expires and retries them.
   await boss.createQueue(QUEUES.scriptGenerate, { retryLimit: 1, expireInSeconds: 15 * 60 });
   await boss.createQueue(QUEUES.characterReference, { retryLimit: 1, expireInSeconds: 15 * 60 });
@@ -96,15 +111,61 @@ async function createBoss() {
     expireInSeconds: 30 * 60,
     retentionSeconds: 30 * 24 * 60 * 60,
   });
+  await boss.createQueue(QUEUES.referenceAnalyze, {
+    policy: "short",
+    retryLimit: 1,
+    expireInSeconds: 20 * 60,
+  });
+  // Generation, canonical production and batch queues used by the Director and DNA workflows.
+  await boss.createQueue(QUEUES.generationExecute, {
+    policy: "short",
+    retryLimit: 2,
+    retryDelay: 5,
+    expireInSeconds: 40 * 60,
+  });
+  await boss.createQueue(QUEUES.canonicalLifecycle, {
+    policy: "short",
+    retryLimit: 2,
+    retryDelay: 5,
+    expireInSeconds: 60 * 60,
+  });
+  await boss.createQueue(QUEUES.batchItemExecute, {
+    policy: "short",
+    retryLimit: 2,
+    retryDelay: 5,
+    expireInSeconds: 60 * 60,
+  });
+}
+
+export async function createDedicatedBoss(databaseUrl?: string): Promise<PgBoss> {
+  const boss = new PgBoss({
+    connectionString: databaseUrl ?? process.env.DATABASE_URL ?? env().DATABASE_URL,
+    schema: env().PGBOSS_SCHEMA,
+  });
+  boss.on("error", (err) => console.error("[pg-boss]", err));
+  await boss.start();
+  await ensureAllQueuesCreated(boss);
   return boss;
 }
 
 export function getBoss() {
-  globalForBoss.boss ??= createBoss().catch((err) => {
+  globalForBoss.boss ??= createDedicatedBoss().catch((err) => {
     globalForBoss.boss = undefined;
     throw err;
   });
   return globalForBoss.boss;
+}
+
+export async function resetGlobalBossForRestart(): Promise<void> {
+  if (globalForBoss.boss) {
+    try {
+      const b = await globalForBoss.boss;
+      await b.stop({ graceful: true });
+    } catch {
+      // Ignore already stopped
+    }
+    globalForBoss.boss = undefined;
+  }
 }
 
 export async function enqueueScript(projectId: string) {
@@ -133,7 +194,6 @@ export async function cancelSceneJobs(sceneIds: string[]) {
   if (sceneIds.length === 0) return;
   const boss = await getBoss();
   const wanted = new Set(sceneIds);
-  // One read of every waiting scene job (a short list across all projects), matched in memory.
   const waiting = await boss.findJobs<SceneProduceJob>(QUEUES.sceneProduce, { queued: true });
   const ids = waiting.filter((job) => wanted.has(job.data.sceneId)).map((job) => job.id);
   if (ids.length) await boss.cancel(QUEUES.sceneProduce, ids);
@@ -182,4 +242,71 @@ export async function enqueueReelPost(job: ReelPostJob) {
   const boss = await getBoss();
   const startAfter = job.platform === "instagram" && job.publishAt ? new Date(job.publishAt) : undefined;
   await boss.send(QUEUES.reelPost, job satisfies ReelPostJob, { startAfter });
+}
+
+export async function enqueueReferenceAnalysis(analysisId: string) {
+  const boss = await getBoss();
+  await boss.send(
+    QUEUES.referenceAnalyze,
+    { analysisId } satisfies ReferenceAnalyzeJob,
+    { singletonKey: analysisId },
+  );
+}
+
+export async function enqueueGenerationExecute(jobId: string, lifecycleId?: string | null) {
+  const boss = await getBoss();
+  return boss.send(
+    QUEUES.generationExecute,
+    { jobId, lifecycleId: lifecycleId ?? null } satisfies GenerationExecuteJob,
+    { singletonKey: jobId },
+  );
+}
+
+export async function enqueueCanonicalLifecycle(lifecycleId: string) {
+  const boss = await getBoss();
+  return boss.send(
+    QUEUES.canonicalLifecycle,
+    { lifecycleId } satisfies CanonicalLifecycleJob,
+    { singletonKey: lifecycleId },
+  );
+}
+
+/** One insert for many jobs (worker start-up recovery); singleton keys still drop duplicates. */
+export async function enqueueGenerationExecuteMany(jobIds: string[]) {
+  if (jobIds.length === 0) return;
+  const boss = await getBoss();
+  await boss.insert(
+    QUEUES.generationExecute,
+    jobIds.map((jobId) => ({ data: { jobId, lifecycleId: null } satisfies GenerationExecuteJob, singletonKey: jobId })),
+  );
+}
+
+export async function enqueueCanonicalLifecycleMany(lifecycleIds: string[]) {
+  if (lifecycleIds.length === 0) return;
+  const boss = await getBoss();
+  await boss.insert(
+    QUEUES.canonicalLifecycle,
+    lifecycleIds.map((lifecycleId) => ({ data: { lifecycleId } satisfies CanonicalLifecycleJob, singletonKey: lifecycleId })),
+  );
+}
+
+export async function enqueueBatchItemExecuteMany(items: Array<{ batchId: string; itemId: string }>) {
+  if (items.length === 0) return;
+  const boss = await getBoss();
+  await boss.insert(
+    QUEUES.batchItemExecute,
+    items.map(({ batchId, itemId }) => ({
+      data: { batchId, itemId } satisfies BatchItemExecuteJob,
+      singletonKey: `${batchId}:${itemId}`,
+    })),
+  );
+}
+
+export async function enqueueBatchItemExecute(batchId: string, itemId: string) {
+  const boss = await getBoss();
+  return boss.send(
+    QUEUES.batchItemExecute,
+    { batchId, itemId } satisfies BatchItemExecuteJob,
+    { singletonKey: `${batchId}:${itemId}` },
+  );
 }

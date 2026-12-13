@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "inputVideoKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "outputPackageKeyPrefix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "enableOptionalStemModels": {
+      "default": false,
+      "type": "boolean"
+    },
+    "enableVisionRefinement": {
+      "default": false,
+      "type": "boolean"
+    },
+    "reportLanguage": {
+      "default": "vi",
+      "type": "string",
+      "enum": [
+        "vi",
+        "en"
+      ]
+    }
+  },
+  "required": [
+    "requestId",
+    "inputVideoKey",
+    "sourceSha256",
+    "outputPackageKeyPrefix",
+    "enableOptionalStemModels",
+    "enableVisionRefinement",
+    "reportLanguage"
+  ],
+  "additionalProperties": false
+}

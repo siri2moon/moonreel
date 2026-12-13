@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getCastOptions } from "@/lib/views";
 import { Loading, PageHeader } from "@/components/ui";
 import { getDictionary } from "@/i18n/server";
+import { listStylePresets, searchDnaTemplates } from "@/lib/video-dna/crud";
 import { NicheForm } from "../niche-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,5 +27,17 @@ export default async function NewNichePage() {
 }
 
 async function NewNiche() {
-  return <NicheForm characters={await getCastOptions()} defaultCastIds={[]} />;
+  const [chars, dnaTemplates, stylePresets] = await Promise.all([
+    getCastOptions(),
+    searchDnaTemplates(),
+    listStylePresets(),
+  ]);
+  return (
+    <NicheForm
+      characters={chars}
+      defaultCastIds={[]}
+      dnaTemplates={dnaTemplates}
+      stylePresets={stylePresets}
+    />
+  );
 }

@@ -31,6 +31,7 @@ Vertical 9:16 for TikTok · Reels · Shorts, and 16:9 for YouTube. Powered by Me
 - **Ambient loops for your own audio.** Set a niche's video type to *Ambient loop*, describe a place and upload a soundtrack (up to 1 GB). Muse films a few calm shots of it; they crossfade into one seamless loop that repeats until the audio ends, so an hour-long video renders in seconds.
 - **Thumbnails in the channel's style.** Each niche picks a template (Impact, Cinematic or Boxed), an accent colour and a brand label. Muse draws a photo framed for the headline, and the worker lays the headline over it as a 1280×720 (or 1080×1920) JPEG.
 - **Captions for every platform.** After the render, a YouTube title, description with chapters and tags, plus TikTok, Instagram and Facebook captions are written from the script, each with a copy button.
+- **Studio modules (experimental).** Learn a style from a reference video (Video Intelligence), keep it as a versioned recipe (Video DNA), plan shot by shot (Director Studio), mix audio and run batches (Post-production) and check every shot before posting (QA). See [docs/STUDIO_MODULES.md](docs/STUDIO_MODULES.md).
 - **English and Vietnamese UI.** The language follows your browser (English when it prefers neither) and can be switched from the sidebar.
 - **Runs on your machine.** Next.js, Postgres and a background worker run locally. AI usage comes out of your own muse.ai account; there are no extra API fees.
 
@@ -143,6 +144,9 @@ This starts:
 | `moonreel-postgres` | `5434` | App data and job queues |
 | `moonreel-muse2api` | `18610` | Bridge to muse.ai |
 
+Both ports listen on `127.0.0.1` only. If another machine connects to them (for example over Tailscale), set
+`MOONREEL_BIND_HOST=0.0.0.0` or that machine-facing IP in `.env` before `docker compose up -d`.
+
 > [!NOTE]
 > The first run builds muse2api from GitHub, including a Chromium image, which takes a few minutes. Later starts are instant.
 
@@ -246,6 +250,22 @@ pnpm worker    # background jobs: Muse calls and FFmpeg rendering
 
 Use `pnpm dev --port 3100` if port 3000 is already taken. Once the bottom of the sidebar shows **Muse connected** (*Muse đã kết nối*) with a green dot, you are ready.
 
+### Optional: the reference video analyzer
+
+Video Intelligence and the visual QA checks need Python 3.10+ with a few packages. Skip this if you only use the core
+flow.
+
+```bash
+python3 -m venv ~/.moonreel/analyzer-venv
+~/.moonreel/analyzer-venv/bin/pip install -r services/video-analyzer/requirements.txt
+echo "PYTHON_BIN=$HOME/.moonreel/analyzer-venv/bin/python" >> .env
+```
+
+### Upgrading
+
+After `git pull`, run `pnpm install` and `pnpm db:push`, then restart `pnpm dev` and `pnpm worker`. Releases that need
+more than that say so in their notes.
+
 ## Configuration
 
 All settings live in `moonreel-studio/.env`.
@@ -266,6 +286,13 @@ All settings live in `moonreel-studio/.env`.
 | `SCRIPT_MODEL` | no | `deepseek/deepseek-chat` | Script model on the gateway, as `provider/model` or `dynamic/<route>` |
 | `ELEVENLABS_API_KEY` | no | – | Only for niches with a narrator voice (see [One narrator voice](#one-narrator-voice-elevenlabs)). From elevenlabs.io → Developers → API keys. |
 | `ELEVENLABS_MODEL` | no | `eleven_multilingual_v2` | ElevenLabs model for the narrator. Use `eleven_flash_v2_5` for languages v2 does not cover, such as Vietnamese. |
+| `MOONREEL_OWNER_TOKEN` | no | – | Turns on login for the whole app (see [Login](docs/STUDIO_MODULES.md#login)). Generate with `openssl rand -hex 32`. |
+| `MOONREEL_SESSION_SECRET` | no | derived from the owner token | Signs login cookies |
+| `MOONREEL_BIND_HOST` | no | `127.0.0.1` | Read by `docker compose`: the interface Postgres and muse2api are published on |
+| `MOONREEL_WORKER_RECOVERY` | no | `true` | The worker resumes half-finished studio productions on start. Set `false` on all but one machine when several share a database. |
+| `PYTHON_BIN` | no | `python3` | Python with `services/video-analyzer/requirements.txt` installed |
+| `COMFYUI_BASE_URL`, `COMFYUI_API_TOKEN` | no | – | Your own ComfyUI server, as an optional provider |
+| `PEXELS_API_KEY` | no | – | Stock B-roll search in post-production |
 
 muse2api's own data (accounts, cookies, task history) is stored in `~/.moonreel/muse2api`, mounted by `docker-compose.yml`. Its timeouts are set there as well (`MUSE2API_IMAGE_TIMEOUT`, `MUSE2API_VIDEO_TIMEOUT`, `MUSE2API_CHAT_TIMEOUT`).
 
@@ -360,6 +387,7 @@ The interface is available in English and Vietnamese. It follows your browser's 
 | `pnpm niches:export` | Save the niches you created in the app as private niche files |
 | `pnpm typecheck` | TypeScript check |
 | `pnpm lint` | ESLint |
+| `pnpm test` | Integration tests against a throwaway database (see [CONTRIBUTING.md](../CONTRIBUTING.md#running-the-tests)) |
 
 ## Troubleshooting
 
@@ -447,9 +475,14 @@ moonreel-studio/
 ├── docker-compose.yml        Postgres + muse2api
 ├── docs/
 │   ├── ARCHITECTURE.md       Design, data model, flow, limits
+│   ├── STUDIO_MODULES.md     Video Intelligence, DNA, Director, post-production, QA
 │   └── images/               README screenshots
+├── schemas/                  JSON Schemas of the module contracts (generated by scripts/export-*-schemas.mts)
 ├── scripts/default-niches.ts Sample niches shipped with the repo
 ├── scripts/seed.ts           Inserts sample + private niches
+├── services/video-analyzer/  Python reference video analyzer (vendors rea-video)
+├── starter-dna-library/      Five Video DNA bundles to import
+├── tests/                    Integration tests (node:test)
 └── src/
     ├── app/
     │   ├── [lang]/           Pages (App Router), one tree per locale
@@ -457,14 +490,17 @@ moonreel-studio/
     │   └── actions.ts        Server actions
     ├── i18n/                 Locale negotiation and the en / vi dictionaries
     ├── components/           Design system (ui.tsx), sky background, logo, sidebar, niche picker
-    ├── db/schema.ts          niches · characters · projects · scenes
+    ├── db/schema.ts          niches · characters · projects · scenes (+ schema-*.ts for the modules)
     ├── lib/
     │   ├── providers/        GenerationProvider interface + muse2api client  ← add providers here
     │   ├── pipeline/         Prompts, jobs (script, keyframe, clip) and FFmpeg rendering
+    │   ├── video-intelligence/, video-dna/, director/, generation/,
+    │   │   postproduction/, qa/, orchestration/   The studio modules
+    │   ├── security/         Login sessions, upload checks, SSRF guard
     │   ├── active-niche.ts   Active niche (cookie)
     │   ├── queue.ts          pg-boss queues
     │   └── storage.ts        File storage
-    ├── proxy.ts              Picks the locale and rewrites URLs into app/[lang]
+    ├── proxy.ts              Login gate (when enabled), then picks the locale and rewrites URLs into app/[lang]
     └── worker/index.ts       Worker process
 ```
 

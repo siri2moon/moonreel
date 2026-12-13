@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: moonreel-studio
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: moonreel_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      MOONREEL_TEST_DATABASE_URL: postgres://postgres@127.0.0.1:5432/moonreel_test
+      PYTHON_BIN: ${{ github.workspace }}/.venv-analyzer/bin/python
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: moonreel-studio/pnpm-lock.yaml
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg tesseract-ocr
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          python -m venv "$GITHUB_WORKSPACE/.venv-analyzer"
+          "$PYTHON_BIN" -m pip install -r services/video-analyzer/requirements.txt
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Create test database schema
+        run: DATABASE_URL="$MOONREEL_TEST_DATABASE_URL" node ./node_modules/drizzle-kit/bin.cjs push --force
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build

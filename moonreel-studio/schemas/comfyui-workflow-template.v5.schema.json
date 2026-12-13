@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v5 Allowlisted External ComfyUI Workflow Template",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "5.0",
+      "type": "string",
+      "const": "5.0"
+    },
+    "templateSlug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packetKind": {
+      "type": "string",
+      "enum": [
+        "KEYFRAME",
+        "VIDEO"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requiredNodes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requiredModels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supportedPlaceholders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowlistValidated": {
+      "type": "boolean"
+    },
+    "workflowApiJson": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "class_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "_meta": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "class_type",
+          "inputs"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "templateSlug",
+    "name",
+    "packetKind",
+    "description",
+    "requiredNodes",
+    "requiredModels",
+    "supportedPlaceholders",
+    "allowlistValidated",
+    "workflowApiJson"
+  ],
+  "additionalProperties": false
+}

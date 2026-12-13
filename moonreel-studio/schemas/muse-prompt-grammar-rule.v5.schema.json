@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v5 Muse Prompt Intelligence Reusable Grammar Rule",
+  "type": "object",
+  "properties": {
+    "grammarId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "REFERENCE_SHEET_COMPOSITE",
+        "MASTER_CHARACTER_LOCK",
+        "MULTI_CLIP_CONTINUITY",
+        "TIMED_ACTION_BLOCKS",
+        "CAMERA_INSTRUCTION",
+        "MOTION_SEQUENCING_I2V_SUBTRACTION",
+        "AUDIO_AND_DIALOGUE_POLICY",
+        "FORMAT_AND_ASPECT_LOCK",
+        "CATEGORIZED_NEGATIVE_CONSTRAINTS",
+        "BEAT_BASED_TEMPO_EDITING",
+        "CAUSAL_AND_OPTICAL_REALISM",
+        "GENRE_SPECIFIC_TECHNIQUE"
+      ]
+    },
+    "titleEn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "titleVi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "applicablePacketKinds": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "KEYFRAME",
+          "VIDEO"
+        ]
+      }
+    },
+    "compatibleGenres": {
+      "default": [
+        "*"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "structuralSyntaxTemplate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invariantRules": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "antiPatterns": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "muse2ApiCompatibilityNote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "ADAPTED",
+            "INDEPENDENTLY_IMPLEMENTED"
+          ]
+        },
+        "sourceRepositories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "repoUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "commitSha": {
+                "type": "string",
+                "minLength": 7
+              },
+              "license": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attributionNote": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "repoUrl",
+              "commitSha",
+              "license",
+              "attributionNote"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "containsVerbatimThirdPartyCreatorPrompts": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "required": [
+        "classification",
+        "sourceRepositories",
+        "containsVerbatimThirdPartyCreatorPrompts"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "grammarId",
+    "category",
+    "titleEn",
+    "titleVi",
+    "applicablePacketKinds",
+    "compatibleGenres",
+    "structuralSyntaxTemplate",
+    "invariantRules",
+    "antiPatterns",
+    "muse2ApiCompatibilityNote",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

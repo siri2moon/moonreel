@@ -16,6 +16,7 @@ import { getDictionary } from "@/i18n/server";
 import { getActiveNiche } from "@/lib/active-niche";
 import { MAX_PROJECT_SCENES } from "@/lib/pipeline/prompts";
 import { fileUrl } from "@/lib/storage";
+import { getNicheDnaProfile, searchDnaTemplates } from "@/lib/video-dna/crud";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getDictionary()).newProject.metaTitle };
@@ -63,14 +64,19 @@ async function NewProject() {
     );
   }
 
-  const [characterRows, defaultCast] = await Promise.all([
+  const [characterRows, defaultCast, nicheDna, approvedTemplates] = await Promise.all([
     db.select().from(characters).orderBy(asc(characters.name)),
     db
       .select({ id: nicheCharacters.characterId })
       .from(nicheCharacters)
       .where(eq(nicheCharacters.nicheId, niche.id))
       .orderBy(asc(nicheCharacters.position)),
+    getNicheDnaProfile(niche.id),
+    searchDnaTemplates(),
   ]);
+  const pinnableTemplates = approvedTemplates.filter(
+    (tpl) => tpl.lifecycleStatus === "APPROVED" || tpl.lifecycleStatus === "ACTIVE",
+  );
   const defaultCastIds = defaultCast.map((c) => c.id);
   const sceneMinutes = `${niche.sceneCount * 2}–${niche.sceneCount * 4}`;
   const ambient = niche.format === "ambient" ? p.ambient : null;
@@ -170,6 +176,23 @@ async function NewProject() {
                   {p.newCharacter}
                 </Link>
               </p>
+            </Step>
+          )}
+
+          {pinnableTemplates.length > 0 && (
+            <Step n={ambient ? 5 : 4} title="Pin Approved Video DNA Template (Optional)">
+              <select
+                name="dnaTemplateId"
+                defaultValue={nicheDna.defaultTemplateId ?? ""}
+                className={inputClass}
+              >
+                <option value="">— Use Niche Default Rules —</option>
+                {pinnableTemplates.map((dt) => (
+                  <option key={dt.id} value={dt.id}>
+                    {dt.name} (v{dt.effectiveVersion.versionNumber} · {dt.lifecycleStatus})
+                  </option>
+                ))}
+              </select>
             </Step>
           )}
 

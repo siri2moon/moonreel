@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v7 Surgical Shot-Scoped Targeted Correction Plan",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "7.0",
+      "type": "string",
+      "const": "7.0"
+    },
+    "correctionPlanId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "evaluationId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fullProjectRegenerated": {
+      "default": false,
+      "type": "boolean",
+      "const": false
+    },
+    "preservedApprovedShotIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affectedShotIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regeneratedAuthorizedShotIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "escalatedShotIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diagnoses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shotId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chapterIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "failureCodes": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "responsibilityLayer": {
+            "type": "string",
+            "enum": [
+              "LAYER_1_ASSET_FACT",
+              "LAYER_2_SHOT_CONTRACT",
+              "LAYER_3_PROMPT_EXPRESSION",
+              "LAYER_4_PROVIDER_CAPABILITY",
+              "LAYER_5_GENERATION_RANDOMNESS",
+              "LAYER_6_POST_PRODUCTION"
+            ]
+          },
+          "likelyRootCause": {
+            "type": "string",
+            "minLength": 1
+          },
+          "singleVariableChange": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retryAttempt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "maxAutoRetries": {
+            "default": 2,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "REGENERATE_AUTHORIZED_SHOT_ONLY",
+              "POST_TRIM_OR_CHAPTER_REMUX_ONLY",
+              "AWAITING_SHOT_AUTHORIZATION",
+              "ESCALATED_MANUAL_REVIEW"
+            ]
+          }
+        },
+        "required": [
+          "shotId",
+          "chapterIndex",
+          "failureCodes",
+          "responsibilityLayer",
+          "likelyRootCause",
+          "singleVariableChange",
+          "hypothesis",
+          "retryAttempt",
+          "maxAutoRetries",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "NO_DEFECTS",
+        "PROPOSED_AWAITING_AUTH",
+        "EXECUTED_TARGETED_REGEN",
+        "ESCALATED_TO_HUMAN_DIRECTOR"
+      ]
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "correctionPlanId",
+    "evaluationId",
+    "fullProjectRegenerated",
+    "preservedApprovedShotIds",
+    "affectedShotIds",
+    "regeneratedAuthorizedShotIds",
+    "escalatedShotIds",
+    "diagnoses",
+    "status",
+    "createdAt"
+  ],
+  "additionalProperties": false
+}

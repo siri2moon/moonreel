@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v6 Approval-Gated Configurable Short Candidate",
+  "type": "object",
+  "properties": {
+    "shortCandidateId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "renderJobId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceVideoKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceAspect": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ]
+    },
+    "criterion": {
+      "type": "string",
+      "enum": [
+        "HOOK_OPENING",
+        "EMOTIONAL_PEAK",
+        "CLIFFHANGER_ENDING"
+      ]
+    },
+    "hookHeadline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "brandBadgeText": {
+      "type": "string"
+    },
+    "accentHex": {
+      "type": "string"
+    },
+    "captionStyle": {
+      "type": "string",
+      "enum": [
+        "BOLD_POP",
+        "CLEAN_EDITORIAL",
+        "MINIMAL_STORY"
+      ]
+    },
+    "reframingStrategy": {
+      "type": "string",
+      "enum": [
+        "BLURRED_BACKDROP_16_9_SAFE",
+        "LETTERBOX_CONTAIN_SAFE",
+        "NATIVE_9_16_DIRECT"
+      ]
+    },
+    "startSec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "endSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "durationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "narrationExcerpt": {
+      "type": "string"
+    },
+    "approvalStatus": {
+      "default": "PENDING_OWNER_APPROVAL",
+      "type": "string",
+      "enum": [
+        "PENDING_OWNER_APPROVAL",
+        "APPROVED",
+        "RENDERED",
+        "REJECTED"
+      ]
+    },
+    "ownerApprovedBy": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ownerApprovedAt": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "renderedShortStorageKey": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "autoPublished": {
+      "default": false,
+      "type": "boolean",
+      "const": false
+    }
+  },
+  "required": [
+    "shortCandidateId",
+    "renderJobId",
+    "sourceVideoKey",
+    "sourceAspect",
+    "criterion",
+    "hookHeadline",
+    "ctaText",
+    "brandBadgeText",
+    "accentHex",
+    "captionStyle",
+    "reframingStrategy",
+    "startSec",
+    "endSec",
+    "durationSec",
+    "narrationExcerpt",
+    "approvalStatus",
+    "ownerApprovedBy",
+    "ownerApprovedAt",
+    "renderedShortStorageKey",
+    "autoPublished"
+  ],
+  "additionalProperties": false
+}

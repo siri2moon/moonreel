@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v7 16-Check Project-Level Quality & Signal Integrity Inspection",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "7.0",
+      "type": "string",
+      "const": "7.0"
+    },
+    "inspectionId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "renderJobId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "videoStorageKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "overallProjectTechnicalScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "epistemicConfidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "checks": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "narrativeProgression",
+          "shotContinuity",
+          "emotionalPacing",
+          "visualConsistency",
+          "styleConsistency",
+          "audioVideoSynchronization",
+          "subtitleTiming",
+          "subtitleReadability",
+          "transitionDefects",
+          "accidentalFreezes",
+          "blackFrames",
+          "unintendedFlashes",
+          "loudnessAndSilence",
+          "missingOrDuplicateShots",
+          "finalDuration",
+          "exportIntegrity"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "checkKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "scoreRatio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "measuredValue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expectedThreshold": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measurementMethod": {
+            "type": "string",
+            "enum": [
+              "MEASURED_SIGNAL",
+              "OBSERVED_METADATA",
+              "HEURISTIC_ESTIMATE"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "failureCode": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "checkKey",
+          "passed",
+          "scoreRatio",
+          "measuredValue",
+          "expectedThreshold",
+          "measurementMethod",
+          "confidence",
+          "failureCode",
+          "detail"
+        ],
+        "additionalProperties": false
+      },
+      "required": [
+        "narrativeProgression",
+        "shotContinuity",
+        "emotionalPacing",
+        "visualConsistency",
+        "styleConsistency",
+        "audioVideoSynchronization",
+        "subtitleTiming",
+        "subtitleReadability",
+        "transitionDefects",
+        "accidentalFreezes",
+        "blackFrames",
+        "unintendedFlashes",
+        "loudnessAndSilence",
+        "missingOrDuplicateShots",
+        "finalDuration",
+        "exportIntegrity"
+      ]
+    },
+    "detectedBlackFrameTimestampsSec": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "detectedFlashTimestampsSec": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "detectedFreezeWindows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fromSec": {
+            "type": "number"
+          },
+          "toSec": {
+            "type": "number"
+          },
+          "durationSec": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "fromSec",
+          "toSec",
+          "durationSec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "detectedTransitionPopTimestampsSec": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "avSyncDriftSec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "measuredIntegratedLufs": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "measuredTruePeakDbtp": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "inspectionId",
+    "renderJobId",
+    "videoStorageKey",
+    "passed",
+    "overallProjectTechnicalScore",
+    "epistemicConfidence",
+    "checks",
+    "detectedBlackFrameTimestampsSec",
+    "detectedFlashTimestampsSec",
+    "detectedFreezeWindows",
+    "detectedTransitionPopTimestampsSec",
+    "avSyncDriftSec",
+    "measuredIntegratedLufs",
+    "measuredTruePeakDbtp",
+    "createdAt"
+  ],
+  "additionalProperties": false
+}

@@ -57,8 +57,10 @@ You need a muse.ai account only to exercise generation. UI, i18n, docs and most 
 5. **Run the checks** (from `moonreel-studio/`):
 
    ```bash
-   pnpm typecheck && pnpm lint && pnpm build
+   pnpm typecheck && pnpm lint && pnpm test && pnpm build
    ```
+
+   CI runs the same checks on every pull request.
 
 6. **Open a pull request** against `main` and fill in the template. Add a screenshot or a short GIF for anything visible in the UI.
 
@@ -99,12 +101,28 @@ Add an entry to `scripts/seed.ts`. Write the script instructions and the visual 
 
 ### Change the database schema
 
-Edit `src/db/schema.ts`, run `pnpm db:push` against your local database, and describe the change and any manual migration step in the pull request.
+Edit `src/db/schema.ts` (or the module's `src/db/schema-*.ts`), run `pnpm db:push` against your local database, and describe the change and any manual migration step in the pull request. The Drizzle schema is the only source of truth: do not add SQL that `db:push` does not know about.
+
+### Running the tests
+
+The tests in `moonreel-studio/tests/` use Node's built-in runner and write to a database, so they run against a throwaway one, never the database in your `.env`:
+
+```bash
+docker run -d --name moonreel-test-pg -p 127.0.0.1:55432:5432 \
+  -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=moonreel_test postgres:17-alpine
+
+cd moonreel-studio
+export MOONREEL_TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55432/moonreel_test   # the default
+DATABASE_URL=$MOONREEL_TEST_DATABASE_URL node ./node_modules/drizzle-kit/bin.cjs push --force
+pnpm test
+```
+
+They also need FFmpeg. No muse.ai account is used: generation goes through a deterministic mock provider. Tests that need the analyzer's Python packages (`PYTHON_BIN`, see [the analyzer setup](moonreel-studio/README.md#optional-the-reference-video-analyzer)), real reference footage or Linux bubblewrap are skipped when those are missing, and the test output says why ([details](moonreel-studio/docs/STUDIO_MODULES.md#tests)). CI installs the analyzer, so those tests run on every pull request.
 
 ## Pull request checklist
 
 - [ ] The change is focused and the description explains **what** and **why**.
-- [ ] `pnpm typecheck`, `pnpm lint` and `pnpm build` pass.
+- [ ] `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` pass.
 - [ ] New UI text exists in every dictionary.
 - [ ] No database query runs inside a loop.
 - [ ] Docs (README, ARCHITECTURE) are updated when behaviour or setup changes.

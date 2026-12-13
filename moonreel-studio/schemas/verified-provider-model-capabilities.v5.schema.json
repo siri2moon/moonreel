@@ -1,0 +1,859 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v5 Verified 21-Dimension Provider & Model Capabilities",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "5.0",
+      "type": "string",
+      "const": "5.0"
+    },
+    "profileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "providerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isDefault": {
+      "default": false,
+      "type": "boolean"
+    },
+    "isCallable": {
+      "default": true,
+      "type": "boolean"
+    },
+    "isPaidExternalApi": {
+      "default": false,
+      "type": "boolean"
+    },
+    "executionBoundary": {
+      "type": "string",
+      "enum": [
+        "external_http_bridge",
+        "external_gpu_service",
+        "in_process_mock",
+        "reference_documentation_only"
+      ]
+    },
+    "requiresGpu": {
+      "default": false,
+      "type": "boolean"
+    },
+    "lastVerifiedAt": {
+      "type": "string"
+    },
+    "textToImage": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "imageToImage": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "textToVideo": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "imageToVideo": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "firstFrameSupport": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "lastFrameSupport": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "multipleReferenceImages": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "maxCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "mutuallyExclusiveWithFirstFrame": {
+          "default": false,
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "maxCount",
+        "mutuallyExclusiveWithFirstFrame",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "characterReferences": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "motionReferences": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "nativeAudio": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "nativeDialogue": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "supportedAspectRatios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ratio": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1",
+              "4:3",
+              "3:4"
+            ]
+          },
+          "mediaTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video"
+              ]
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "DOCUMENTED",
+              "UNVERIFIED",
+              "UNSUPPORTED"
+            ]
+          }
+        },
+        "required": [
+          "ratio",
+          "mediaTypes",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "tiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxWidth": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxHeight": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tiers",
+        "maxWidth",
+        "maxHeight",
+        "status",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "maxClipDuration": {
+      "type": "object",
+      "properties": {
+        "minSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sweetSpotSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "minSeconds",
+        "maxSeconds",
+        "sweetSpotSeconds",
+        "status",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "seeds": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "evidenceSource": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "status",
+        "notes",
+        "evidenceSource"
+      ],
+      "additionalProperties": false
+    },
+    "negativePrompts": {
+      "type": "object",
+      "properties": {
+        "nativeFieldSupported": {
+          "type": "boolean"
+        },
+        "inlineAvoidClauseSupported": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nativeFieldSupported",
+        "inlineAvoidClauseSupported",
+        "status",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "batchRequests": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "maxBatchSize": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "supported",
+        "maxBatchSize",
+        "status",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "cancellation": {
+      "type": "object",
+      "properties": {
+        "hardServerCancelSupported": {
+          "type": "boolean"
+        },
+        "safeClientQueueCancelSupported": {
+          "type": "boolean"
+        },
+        "mechanism": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        }
+      },
+      "required": [
+        "hardServerCancelSupported",
+        "safeClientQueueCancelSupported",
+        "mechanism",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "statusPolling": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "mechanism": {
+          "type": "string",
+          "enum": [
+            "http_polling",
+            "http_polling_and_websocket",
+            "synchronous",
+            "none"
+          ]
+        },
+        "defaultPollIntervalMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxDeadlineMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        }
+      },
+      "required": [
+        "supported",
+        "mechanism",
+        "defaultPollIntervalMs",
+        "maxDeadlineMs",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "errorTypes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "REFUSAL_TEXT_ONLY",
+              "REGION_BLOCKED_403",
+              "QUOTA_EXHAUSTED",
+              "RATE_LIMIT_429",
+              "TIMEOUT",
+              "UPSTREAM_5XX",
+              "INVALID_PROMPT_400",
+              "UNAPPROVED_COMFY_NODE",
+              "MISSING_MODEL_OR_NODE",
+              "ARTIFACT_VALIDATION_FAILED",
+              "GPU_OOM",
+              "NETWORK_UNREACHABLE",
+              "CANCELLED_BY_USER"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "pausesOnQuota": {
+            "default": false,
+            "type": "boolean"
+          },
+          "detectionPattern": {
+            "type": "string"
+          },
+          "recommendedAction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "retryable",
+          "pausesOnQuota",
+          "detectionPattern",
+          "recommendedAction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rateAndQuotaLimitations": {
+      "type": "object",
+      "properties": {
+        "defaultConcurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "maxConcurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "maxPromptChars": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxReferenceImageBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "quotaModel": {
+          "type": "string",
+          "enum": [
+            "self_hosted_session_weekly_pct",
+            "local_gpu_vram_bound",
+            "paid_per_second_credit",
+            "unlimited_mock",
+            "not_applicable"
+          ]
+        },
+        "autoFailoverToPaidForbidden": {
+          "default": true,
+          "type": "boolean",
+          "const": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DOCUMENTED",
+            "UNVERIFIED",
+            "UNSUPPORTED"
+          ]
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "defaultConcurrency",
+        "maxConcurrency",
+        "maxPromptChars",
+        "maxReferenceImageBytes",
+        "quotaModel",
+        "autoFailoverToPaidForbidden",
+        "status",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "providerId",
+    "modelId",
+    "displayName",
+    "isDefault",
+    "isCallable",
+    "isPaidExternalApi",
+    "executionBoundary",
+    "requiresGpu",
+    "lastVerifiedAt",
+    "textToImage",
+    "imageToImage",
+    "textToVideo",
+    "imageToVideo",
+    "firstFrameSupport",
+    "lastFrameSupport",
+    "multipleReferenceImages",
+    "characterReferences",
+    "motionReferences",
+    "nativeAudio",
+    "nativeDialogue",
+    "supportedAspectRatios",
+    "resolution",
+    "maxClipDuration",
+    "seeds",
+    "negativePrompts",
+    "batchRequests",
+    "cancellation",
+    "statusPolling",
+    "errorTypes",
+    "rateAndQuotaLimitations"
+  ],
+  "additionalProperties": false
+}

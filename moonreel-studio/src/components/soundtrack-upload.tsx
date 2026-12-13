@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { buttonClass } from "@/components/ui";
 import { useI18n } from "@/i18n/client";
 import { AUDIO_EXTENSIONS } from "@/lib/soundtrack";
+import { csrfToken } from "@/lib/client/api-fetch";
 
 export function formatDuration(seconds: number) {
   const s = Math.round(seconds);
@@ -21,6 +22,8 @@ function upload(file: File, onProgress: (percent: number) => void) {
   return new Promise<Uploaded>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `/api/uploads/audio?name=${encodeURIComponent(file.name)}`);
+    const csrf = csrfToken();
+    if (csrf) xhr.setRequestHeader("x-csrf-token", csrf);
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
     xhr.onload = () => {
       let body: Partial<Uploaded> & { error?: string } = {};

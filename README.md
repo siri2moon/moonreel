@@ -20,6 +20,7 @@ Meta's official developer API offers Muse chat and image models, but **no video 
 - **A full production pipeline on top.** Script → keyframes with a consistent cast of characters → image-to-video clips → FFmpeg render with subtitles → Shorts with a hook and burned-in captions, queued and retried in the background.
 - **No extra API fees.** Generation uses your own muse.ai account's allowance.
 - **Not locked in.** Providers sit behind one `GenerationProvider` interface, ready for an official Muse video API, Kling or Seedance.
+- **Learn from videos you like (experimental).** Analyze a reference video, keep its style as a versioned Video DNA, plan every shot in a Director view, and check each shot before posting. See [Studio modules](moonreel-studio/docs/STUDIO_MODULES.md).
 
 Full write-up with a video walkthrough: [No Meta Muse Video API Yet? Generate Muse AI Videos with Open-Source MoonReel](https://siri2moon.com/posts/meta-muse-video-api-open-source-moonreel).
 
@@ -89,6 +90,8 @@ Faceless channels, storytelling, explainers, tips and facts: any short video wit
 
 - [Studio README](moonreel-studio/README.md): installation, configuration, usage, troubleshooting
 - [Architecture](moonreel-studio/docs/ARCHITECTURE.md): data model, job pipeline, limits, design language
+- [Studio modules](moonreel-studio/docs/STUDIO_MODULES.md): Video Intelligence, Video DNA, Director, post-production and QA
+- [Third-party notices](THIRD_PARTY_NOTICES.md): vendored code and adapted ideas, with their licenses
 - [Contributing](CONTRIBUTING.md): development setup, conventions, pull request checklist
 
 ## Contributing

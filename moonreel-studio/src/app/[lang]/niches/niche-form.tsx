@@ -23,6 +23,7 @@ import type { Niche, NicheFormat } from "@/db/schema";
 import { Button, Card, ErrorNote, Field, inputClass } from "@/components/ui";
 import { useI18n } from "@/i18n/client";
 import { CastPicker, type CastOption } from "@/components/cast-picker";
+import type { NicheChannelDnaProfile } from "@/lib/video-dna/schema";
 import { ThumbnailPreview } from "@/components/thumbnail-preview";
 import { THUMBNAIL_STYLES, type ThumbnailStyle } from "@/lib/thumbnail-styles";
 
@@ -60,14 +61,18 @@ export function NicheForm({
   defaultCastIds,
   facebookPageName,
   instagramAccount,
+  dnaProfile,
+  dnaTemplates = [],
+  stylePresets = [],
 }: {
   niche?: Niche;
   characters: CastOption[];
   defaultCastIds: string[];
-  /** Name of the connected Facebook Page; its token never reaches the browser. */
   facebookPageName?: string | null;
-  /** "@handle" of the Instagram account linked to that Page, when the token may post to it. */
   instagramAccount?: string | null;
+  dnaProfile?: NicheChannelDnaProfile | null;
+  dnaTemplates?: { id: string; name: string; lifecycleStatus: string }[];
+  stylePresets?: { id: string; nameEn: string; nameVi: string }[];
 }) {
   const { t } = useI18n();
   const f = t.nicheForm;
@@ -387,6 +392,113 @@ export function NicheForm({
             />
           </Field>
         </div>
+      </Section>
+
+      <Section
+        icon={<Palette />}
+        title="Video DNA Channel Profile"
+        description="Bind compatible 16-layer Video DNA templates, visual style presets, provider defaults, motion restrictions, and quality thresholds."
+      >
+        <div className="grid gap-5 md:grid-cols-2">
+          <Field label="Default Genre Slug">
+            <input
+              name="dnaDefaultGenreSlug"
+              defaultValue={dnaProfile?.defaultGenreSlug ?? "education"}
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Default Video DNA Template">
+            <select
+              name="dnaDefaultTemplateId"
+              defaultValue={dnaProfile?.defaultTemplateId ?? ""}
+              className={inputClass}
+            >
+              <option value="">— None (Legacy Niche Rules Only) —</option>
+              {dnaTemplates.map((dt) => (
+                <option key={dt.id} value={dt.id}>
+                  {dt.name} [{dt.lifecycleStatus}]
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Default Reusable Visual Style Preset">
+            <select
+              name="dnaDefaultStylePresetId"
+              defaultValue={dnaProfile?.defaultStylePresetId ?? ""}
+              className={inputClass}
+            >
+              <option value="">— Inherit from Template —</option>
+              {stylePresets.map((sp) => (
+                <option key={sp.id} value={sp.id}>
+                  {sp.nameEn} / {sp.nameVi}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Default Production Workflow">
+            <select
+              name="dnaDefaultWorkflow"
+              defaultValue={dnaProfile?.defaultProductionWorkflow ?? "muse_keyframe_first"}
+              className={inputClass}
+            >
+              <option value="muse_keyframe_first">Muse Keyframe-First I2V</option>
+              <option value="stickman_mode_a">Stickman / Hand-Drawn Mode A (Muse)</option>
+              <option value="stickman_mode_b">Stickman Mode B (Local CPU Code)</option>
+              <option value="code_motion_deterministic">Deterministic Code Motion</option>
+              <option value="stock_broll_hybrid">Stock B-Roll Hybrid</option>
+            </select>
+          </Field>
+          <Field label="Default Provider">
+            <select
+              name="dnaDefaultProviderId"
+              defaultValue={dnaProfile?.defaultProviderId ?? "muse2api"}
+              className={inputClass}
+            >
+              <option value="muse2api">Meta Muse (muse2api — Default)</option>
+              <option value="code-motion">Local Deterministic Code Engine</option>
+              <option value="comfyui-external">External ComfyUI GPU Server</option>
+            </select>
+          </Field>
+          <Field label="Min DNA Quality Alignment Score (50–100)">
+            <input
+              name="dnaMinAlignmentScore"
+              type="number"
+              min={50}
+              max={100}
+              defaultValue={dnaProfile?.defaultQualityThresholds.minDnaAlignmentScore ?? 82}
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Max Chained Continuation Shots (0–5)">
+            <input
+              name="dnaMaxChainedScenes"
+              type="number"
+              min={0}
+              max={5}
+              defaultValue={dnaProfile?.customMotionRestrictions.maxChainedScenes ?? 3}
+              className={inputClass}
+            />
+          </Field>
+          <Field label="Brand Watermark Policy">
+            <select
+              name="dnaWatermarkPolicy"
+              defaultValue={dnaProfile?.brandAssets.watermarkPolicy ?? "none"}
+              className={inputClass}
+            >
+              <option value="none">No Watermark</option>
+              <option value="corner_subtle">Subtle Corner Brand Mark</option>
+              <option value="end_card_only">End Card Only</option>
+            </select>
+          </Field>
+        </div>
+        <label className="inline-flex items-center gap-2 text-xs text-muted">
+          <input
+            type="checkbox"
+            name="dnaLockedTripodOnly"
+            defaultChecked={dnaProfile?.customMotionRestrictions.lockedTripodOnly ?? false}
+          />
+          Enforce locked static tripod camera across all videos in this channel niche
+        </label>
       </Section>
 
       <div className="glass sticky bottom-4 z-10 flex items-center justify-between gap-3 rounded-2xl p-3">
