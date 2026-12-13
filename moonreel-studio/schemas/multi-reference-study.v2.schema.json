@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "referenceIds": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "commonCharacteristics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "sharedRule": {
+            "type": "string"
+          },
+          "agreementRatio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "epistemicStatus": {
+            "type": "string",
+            "enum": [
+              "OBSERVED",
+              "MEASURED",
+              "INFERRED",
+              "USER_CONFIRMED",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "dimension",
+          "sharedRule",
+          "agreementRatio",
+          "epistemicStatus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "variableCharacteristics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "observedRange": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "observedRange",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "outliers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "referenceId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "referenceTitle": {
+            "type": "string"
+          },
+          "metric": {
+            "type": "string"
+          },
+          "observedValue": {
+            "type": "string"
+          },
+          "cohortMedianValue": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "referenceId",
+          "referenceTitle",
+          "metric",
+          "observedValue",
+          "cohortMedianValue",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "proposedSharedGenreRules": {
+      "type": "object",
+      "properties": {
+        "dominantAxes": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "targetShotDurationWindowSec": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "targetCutsPerMinuteRange": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "sharedInvariants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flexibleSlots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "dominantAxes",
+        "targetShotDurationWindowSec",
+        "targetCutsPerMinuteRange",
+        "sharedInvariants",
+        "flexibleSlots"
+      ],
+      "additionalProperties": false
+    },
+    "preservedSubstyles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "substyleSlug": {
+            "type": "string"
+          },
+          "labelEn": {
+            "type": "string"
+          },
+          "labelVi": {
+            "type": "string"
+          },
+          "memberReferenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "distinguishingTraits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "substyleSlug",
+          "labelEn",
+          "labelVi",
+          "memberReferenceIds",
+          "distinguishingTraits"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "referenceIds",
+    "commonCharacteristics",
+    "variableCharacteristics",
+    "outliers",
+    "proposedSharedGenreRules",
+    "preservedSubstyles",
+    "createdAt"
+  ],
+  "additionalProperties": false
+}

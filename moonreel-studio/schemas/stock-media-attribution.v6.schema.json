@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v6 External Stock Media Provenance & License Record",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string",
+      "enum": [
+        "pexels",
+        "pixabay",
+        "local_curated_cc0"
+      ]
+    },
+    "externalAssetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publicSourceUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "creatorName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creatorProfileUrl": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "licenseName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "licenseUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "searchKeyword": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ownerAuthorizedForCinematicSubstitution": {
+      "default": false,
+      "type": "boolean"
+    },
+    "retrievedAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "externalAssetId",
+    "publicSourceUrl",
+    "creatorName",
+    "creatorProfileUrl",
+    "licenseName",
+    "licenseUrl",
+    "searchKeyword",
+    "ownerAuthorizedForCinematicSubstitution",
+    "retrievedAt"
+  ],
+  "additionalProperties": false
+}

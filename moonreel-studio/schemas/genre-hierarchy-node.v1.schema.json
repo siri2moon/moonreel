@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formatFamily": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subgenre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "labelVi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "labelEn": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommendedEngine": {
+      "type": "string",
+      "enum": [
+        "muse_cinematic",
+        "stickman_model_a",
+        "stickman_code_b",
+        "code_motion_graphics",
+        "comfyui_workflow",
+        "stock_media_hybrid"
+      ]
+    },
+    "fallbackEngine": {
+      "default": "muse_cinematic",
+      "type": "string",
+      "enum": [
+        "muse_cinematic",
+        "stickman_model_a",
+        "stickman_code_b",
+        "code_motion_graphics",
+        "comfyui_workflow",
+        "stock_media_hybrid"
+      ]
+    },
+    "defaultAspectRatio": {
+      "type": "string",
+      "enum": [
+        "9:16",
+        "16:9"
+      ]
+    }
+  },
+  "required": [
+    "slug",
+    "domain",
+    "formatFamily",
+    "subgenre",
+    "labelVi",
+    "labelEn",
+    "recommendedEngine",
+    "fallbackEngine",
+    "defaultAspectRatio"
+  ],
+  "additionalProperties": false
+}

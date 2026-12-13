@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v6 Cryptographically Locked Audio-First Production Plan",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "6.0",
+      "type": "string",
+      "const": "6.0"
+    },
+    "planId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "narrationStorageKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lockedAudioSha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "isAudioLocked": {
+      "default": true,
+      "type": "boolean"
+    },
+    "totalAudioDurationSec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "visualStrategy": {
+      "type": "string",
+      "enum": [
+        "FULL_MOTION_VIDEO",
+        "STILL_IMAGE_CINEMATIC_SEQUENCE",
+        "HYBRID_STILL_AND_ANIMATION",
+        "SELECTIVE_KEY_MOMENT_ANIMATION"
+      ]
+    },
+    "dnaProhibitsPanZoom": {
+      "default": false,
+      "type": "boolean"
+    },
+    "configuredPanZoomMode": {
+      "default": "NONE_LOCKED",
+      "type": "string",
+      "enum": [
+        "NONE_LOCKED",
+        "GENTLE_PUSH_IN",
+        "GENTLE_PULL_OUT",
+        "GENTLE_PAN_LR"
+      ]
+    },
+    "chapterDurationTargetSec": {
+      "default": 120,
+      "type": "number",
+      "minimum": 10,
+      "maximum": 900
+    },
+    "segments": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segmentIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "chapterIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "durationSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "transcriptText": {
+            "type": "string"
+          },
+          "semanticRole": {
+            "type": "string",
+            "enum": [
+              "HOOK",
+              "EXPOSITION",
+              "TURNING_POINT",
+              "EMOTIONAL_PEAK",
+              "CLIFFHANGER"
+            ]
+          },
+          "assignedVisualKind": {
+            "type": "string",
+            "enum": [
+              "ANIMATED_MOTION_CLIP",
+              "CINEMATIC_STILL_FRAME"
+            ]
+          },
+          "effectivePanZoom": {
+            "type": "string",
+            "enum": [
+              "NONE_LOCKED",
+              "GENTLE_PUSH_IN",
+              "GENTLE_PULL_OUT",
+              "GENTLE_PAN_LR"
+            ]
+          }
+        },
+        "required": [
+          "segmentIndex",
+          "chapterIndex",
+          "startSec",
+          "endSec",
+          "durationSec",
+          "transcriptText",
+          "semanticRole",
+          "assignedVisualKind",
+          "effectivePanZoom"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "planId",
+    "title",
+    "narrationStorageKey",
+    "lockedAudioSha256",
+    "isAudioLocked",
+    "totalAudioDurationSec",
+    "visualStrategy",
+    "dnaProhibitsPanZoom",
+    "configuredPanZoomMode",
+    "chapterDurationTargetSec",
+    "segments",
+    "createdAt"
+  ],
+  "additionalProperties": false
+}

@@ -31,6 +31,11 @@ const schema = z.object({
   STORAGE_DIR: z.string().default(path.join(os.homedir(), ".moonreel", "storage")),
   // Your own niches as JSON files, kept out of the repository (see scripts/private-niches.ts).
   NICHES_DIR: z.string().default(path.join(os.homedir(), ".moonreel", "niches")),
+  MOONREEL_OWNER_TOKEN: z.string().optional(),
+  MOONREEL_SESSION_SECRET: z.string().optional(),
+  MOONREEL_SECURITY_ENFORCE_AUTH: z.string().optional(),
+  MOONREEL_AUTHORIZED_PROVIDERS: z.string().optional(),
+  MOONREEL_ALLOW_CUSTOM_CODE_EXECUTION: z.string().optional(),
 });
 
 let cached: z.infer<typeof schema> | undefined;

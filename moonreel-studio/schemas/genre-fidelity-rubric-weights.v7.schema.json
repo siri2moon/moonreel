@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v7 Configurable 100-Point Genre Fidelity Rubric",
+  "type": "object",
+  "properties": {
+    "genreAndSubgenre": {
+      "default": 25,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "visualStyle": {
+      "default": 20,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "characterAndWorldConsistency": {
+      "default": 15,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "narrativePacing": {
+      "default": 10,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cameraAndMotion": {
+      "default": 10,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "editing": {
+      "default": 10,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "audio": {
+      "default": 5,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "technicalIntegrity": {
+      "default": 5,
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "acceptanceThreshold": {
+      "default": 90,
+      "type": "number",
+      "minimum": 50,
+      "maximum": 100
+    },
+    "lowConfidenceWarningFloor": {
+      "default": 0.75,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.99
+    }
+  },
+  "required": [
+    "genreAndSubgenre",
+    "visualStyle",
+    "characterAndWorldConsistency",
+    "narrativePacing",
+    "cameraAndMotion",
+    "editing",
+    "audio",
+    "technicalIntegrity",
+    "acceptanceThreshold",
+    "lowConfidenceWarningFloor"
+  ],
+  "additionalProperties": false
+}

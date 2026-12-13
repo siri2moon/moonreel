@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tag": {
+      "type": "string",
+      "pattern": "^@(char|loc|prop)_[a-z0-9_]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "character",
+        "environment",
+        "prop"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verbatimDescriptor": {
+      "type": "string",
+      "minLength": 10
+    },
+    "negativeConstraints": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "lockedAspectRatio": {
+      "type": "string",
+      "enum": [
+        "9:16",
+        "16:9"
+      ]
+    },
+    "referenceSheetKeys": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "spatialOrScaleAnchor": {
+      "type": "string"
+    },
+    "voiceProfile": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "tag",
+    "kind",
+    "name",
+    "verbatimDescriptor",
+    "negativeConstraints",
+    "lockedAspectRatio",
+    "referenceSheetKeys"
+  ],
+  "additionalProperties": false
+}

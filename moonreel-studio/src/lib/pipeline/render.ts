@@ -290,14 +290,14 @@ export async function renderLoop(input: {
   const filters = sequence.map(
     (_, i) =>
       // tpad + trim pin every clip to its probed length, which the crossfade offsets rely on.
-      `[${i}:v]${normalizeVideo(w, h, fps)},tpad=stop_mode=clone:stop_duration=1,trim=start=${head.toFixed(3)}:duration=${lengths[i].toFixed(3)},setpts=PTS-STARTPTS[c${i}]`,
+      `[${i}:v]${normalizeVideo(w, h, fps)},tpad=stop_mode=clone:stop_duration=1,trim=start=${head.toFixed(3)}:duration=${lengths[i].toFixed(3)},fps=${fps},settb=AVTB,setpts=N/(${fps}*TB)[c${i}]`,
   );
   let previous = "c0";
   let offset = 0;
   for (let i = 1; i < sequence.length; i++) {
     offset += lengths[i - 1] - fade;
     filters.push(
-      `[${previous}][c${i}]xfade=transition=custom:expr='${EASED_FADE}':duration=${fade.toFixed(3)}:offset=${offset.toFixed(3)}[x${i}]`,
+      `[${previous}][c${i}]xfade=transition=custom:expr='${EASED_FADE}':duration=${fade.toFixed(3)}:offset=${offset.toFixed(3)}[xraw${i}];[xraw${i}]fps=${fps},settb=AVTB,setpts=N/(${fps}*TB)[x${i}]`,
     );
     previous = `x${i}`;
   }
@@ -305,19 +305,37 @@ export async function renderLoop(input: {
   filters.push(`[${previous}]trim=start=${fade.toFixed(3)}:duration=${period.toFixed(3)},setpts=PTS-STARTPTS[v]`);
 
   const loopFile = outFile.replace(/(\.mp4)?$/, "-loop.mp4");
-  await run("ffmpeg", [
-    "-y", "-hide_banner",
-    ...sequence.flatMap((file) => ["-i", file]),
-    "-filter_complex", filters.join(";"),
-    "-map", "[v]",
-    "-an",
-    "-c:v", "libx264",
-    "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
-    "-preset", "medium",
-    "-crf", "18",
-    "-movflags", "+faststart",
-    loopFile,
-  ]);
+  try {
+    await run("ffmpeg", [
+      "-y", "-hide_banner",
+      ...sequence.flatMap((file) => ["-i", file]),
+      "-filter_complex", filters.join(";"),
+      "-map", "[v]",
+      "-an",
+      "-c:v", "libx264",
+      "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
+      "-preset", "medium",
+      "-crf", "18",
+      "-movflags", "+faststart",
+      loopFile,
+    ]);
+  } catch (err) {
+    // Some FFmpeg 7.x builds reject chained custom xfades (invalid 1/0 frame rate). Fall back
+    // to hard cuts rather than failing the whole ambient video.
+    console.warn(`[render] eased crossfade loop failed, using hard cuts: ${err instanceof Error ? err.message.slice(0, 200) : err}`);
+    const fallbackFilters = clips.map(
+      (_, i) =>
+        `[${i}:v]${normalizeVideo(w, h, fps)},trim=start=${head.toFixed(3)}:duration=${used[i]!.toFixed(3)},fps=${fps},settb=AVTB,setpts=N/(${fps}*TB)[f${i}]`,
+    );
+    fallbackFilters.push(`${clips.map((_, i) => `[f${i}]`).join("")}concat=n=${clips.length}:v=1:a=0[v]`);
+    await run("ffmpeg", [
+      "-y", "-hide_banner",
+      ...clips.flatMap((file) => ["-i", file]),
+      "-filter_complex", fallbackFilters.join(";"),
+      "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "18",
+      "-movflags", "+faststart", loopFile,
+    ]);
+  }
 
   // Copying the looped video keeps an hour-long render to seconds; only the audio is encoded.
   await run("ffmpeg", [
@@ -368,34 +386,54 @@ export async function renderSong(input: {
     const head = Math.min(SONG_HEAD_TRIM_S, durations[i] / 5);
     const slowdown = Math.min(Math.max(lengths[i] / (durations[i] - head), 1), SONG_MAX_SLOWDOWN);
     // The input loops forever (-stream_loop), so trim always has enough frames to cut from.
-    return `[${i}:v]trim=start=${head.toFixed(3)},setpts=${slowdown.toFixed(4)}*(PTS-STARTPTS),${normalizeVideo(w, h, "30")},trim=duration=${lengths[i].toFixed(3)},setpts=PTS-STARTPTS[c${i}]`;
+    return `[${i}:v]trim=start=${head.toFixed(3)},setpts=${slowdown.toFixed(4)}*(PTS-STARTPTS),${normalizeVideo(w, h, "30")},trim=duration=${lengths[i].toFixed(3)},fps=30,settb=AVTB,setpts=N/(30*TB)[c${i}]`;
   });
   let previous = "c0";
   let offset = 0;
   for (let i = 1; i < clips.length; i++) {
     offset += lengths[i - 1] - fade;
-    filters.push(`[${previous}][c${i}]xfade=transition=fade:duration=${fade.toFixed(3)}:offset=${offset.toFixed(3)}[x${i}]`);
+    filters.push(`[${previous}][c${i}]xfade=transition=fade:duration=${fade.toFixed(3)}:offset=${offset.toFixed(3)}[xraw${i}];[xraw${i}]fps=30,settb=AVTB,setpts=N/(30*TB)[x${i}]`);
     previous = `x${i}`;
   }
   const fadeOut = Math.min(SONG_FADE_OUT_S, slot / 2);
   filters.push(`[${previous}]fade=t=out:st=${(audioSeconds - fadeOut).toFixed(3)}:d=${fadeOut.toFixed(3)}[v]`);
 
-  await run("ffmpeg", [
-    "-y", "-hide_banner",
-    ...clips.flatMap((file) => ["-stream_loop", "-1", "-i", file]),
-    "-i", audio,
-    "-filter_complex", filters.join(";"),
-    "-map", "[v]",
-    "-map", `${clips.length}:a`,
-    "-c:v", "libx264",
-    "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
-    "-preset", "medium",
-    "-crf", "18",
-    "-c:a", "aac",
-    "-b:a", "192k",
-    "-t", audioSeconds.toFixed(3),
-    "-movflags", "+faststart",
-    outFile,
-  ]);
+  try {
+    await run("ffmpeg", [
+      "-y", "-hide_banner",
+      ...clips.flatMap((file) => ["-stream_loop", "-1", "-i", file]),
+      "-i", audio,
+      "-filter_complex", filters.join(";"),
+      "-map", "[v]",
+      "-map", `${clips.length}:a`,
+      "-c:v", "libx264",
+      "-pix_fmt", "yuv420p", // 4:4:4 H.264 shows squashed or not at all on phones
+      "-preset", "medium",
+      "-crf", "18",
+      "-c:a", "aac",
+      "-b:a", "192k",
+      "-t", audioSeconds.toFixed(3),
+      "-movflags", "+faststart",
+      outFile,
+    ]);
+  } catch (err) {
+    // Same FFmpeg 7.x crossfade issue as the ambient loop: fall back to hard cuts.
+    console.warn(`[render] song crossfades failed, using hard cuts: ${err instanceof Error ? err.message.slice(0, 200) : err}`);
+    const fallbackFilters = clips.map((_, i) => {
+      const head = Math.min(SONG_HEAD_TRIM_S, durations[i]! / 5);
+      return `[${i}:v]trim=start=${head.toFixed(3)},${normalizeVideo(w, h, "30")},trim=duration=${slot.toFixed(3)},fps=30,settb=AVTB,setpts=N/(30*TB)[f${i}]`;
+    });
+    fallbackFilters.push(`${clips.map((_, i) => `[f${i}]`).join("")}concat=n=${clips.length}:v=1:a=0[v]`);
+    await run("ffmpeg", [
+      "-y", "-hide_banner",
+      ...clips.flatMap((file) => ["-stream_loop", "-1", "-i", file]),
+      "-i", audio,
+      "-filter_complex", fallbackFilters.join(";"),
+      "-map", "[v]", "-map", `${clips.length}:a`,
+      "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "18",
+      "-c:a", "aac", "-b:a", "192k", "-t", audioSeconds.toFixed(3),
+      "-movflags", "+faststart", outFile,
+    ]);
+  }
   return { durationSeconds: audioSeconds };
 }

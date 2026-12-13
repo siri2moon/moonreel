@@ -44,3 +44,6 @@ next-env.d.ts
 # local data (lives outside the repo by default, see STORAGE_DIR)
 /storage
 /.muse2api-data
+
+# Python bytecode from services/video-analyzer
+__pycache__/

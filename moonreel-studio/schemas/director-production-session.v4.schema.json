@@ -1,0 +1,1564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel Universal Film Director Production Session Schema v4.0",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "projectId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nicheId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "genreSlug": {
+      "default": "education",
+      "type": "string"
+    },
+    "dnaTemplateId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pinnedDnaVersionId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "productionMode": {
+      "default": "STANDARD_MODE",
+      "type": "string",
+      "enum": [
+        "FAST_MODE",
+        "STANDARD_MODE",
+        "CINEMATIC_MODE",
+        "REFERENCE_MODE",
+        "SCRIPT_LOCK_MODE"
+      ]
+    },
+    "styleEngine": {
+      "default": "STICKMAN_ENGINE",
+      "type": "string",
+      "enum": [
+        "STICKMAN_ENGINE",
+        "HAND_DRAWN_ENGINE",
+        "CINEMATIC_FILM_ENGINE",
+        "CODE_PRODUCTION_ENGINE"
+      ]
+    },
+    "selectedStickmanStyleId": {
+      "default": "B1",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "providerId": {
+      "default": "muse2api",
+      "type": "string"
+    },
+    "scriptInputLevel": {
+      "type": "string",
+      "enum": [
+        "L1_ONE_LINER",
+        "L2_OUTLINE",
+        "L3_COMPLETE_SCRIPT"
+      ]
+    },
+    "creativeBriefInput": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validatedScriptText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isScriptLocked": {
+      "default": false,
+      "type": "boolean"
+    },
+    "lockedScriptSha256": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audioCueTimestamps": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cueIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cueIndex",
+          "startSec",
+          "endSec",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "currentStage": {
+      "type": "string",
+      "enum": [
+        "CREATIVE_BRIEF",
+        "GENRE_SELECTION",
+        "VIDEO_DNA_RESOLUTION",
+        "SCRIPT_VALIDATION",
+        "NARRATIVE_BEATS",
+        "SCENE_BREAKDOWN",
+        "SHOT_PLANNING",
+        "ASSET_EXTRACTION",
+        "STORYBOARD",
+        "PROMPT_COMPILATION",
+        "PRODUCTION_PLAN",
+        "REVIEW"
+      ]
+    },
+    "completedStages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "CREATIVE_BRIEF",
+          "GENRE_SELECTION",
+          "VIDEO_DNA_RESOLUTION",
+          "SCRIPT_VALIDATION",
+          "NARRATIVE_BEATS",
+          "SCENE_BREAKDOWN",
+          "SHOT_PLANNING",
+          "ASSET_EXTRACTION",
+          "STORYBOARD",
+          "PROMPT_COMPILATION",
+          "PRODUCTION_PLAN",
+          "REVIEW"
+        ]
+      }
+    },
+    "requiredApprovalGates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "CREATIVE_BRIEF",
+          "GENRE_SELECTION",
+          "VIDEO_DNA_RESOLUTION",
+          "SCRIPT_VALIDATION",
+          "NARRATIVE_BEATS",
+          "SCENE_BREAKDOWN",
+          "SHOT_PLANNING",
+          "ASSET_EXTRACTION",
+          "STORYBOARD",
+          "PROMPT_COMPILATION",
+          "PRODUCTION_PLAN",
+          "REVIEW"
+        ]
+      }
+    },
+    "approvedGates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "CREATIVE_BRIEF",
+              "GENRE_SELECTION",
+              "VIDEO_DNA_RESOLUTION",
+              "SCRIPT_VALIDATION",
+              "NARRATIVE_BEATS",
+              "SCENE_BREAKDOWN",
+              "SHOT_PLANNING",
+              "ASSET_EXTRACTION",
+              "STORYBOARD",
+              "PROMPT_COMPILATION",
+              "PRODUCTION_PLAN",
+              "REVIEW"
+            ]
+          },
+          "approvedBy": {
+            "type": "string"
+          },
+          "approvedAt": {
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "approvedBy",
+          "approvedAt",
+          "note"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "productionApproved": {
+      "default": false,
+      "type": "boolean"
+    },
+    "cameraSettings": {
+      "type": "object",
+      "properties": {
+        "aspectRatio": {
+          "default": "9:16",
+          "type": "string",
+          "enum": [
+            "9:16",
+            "16:9"
+          ]
+        },
+        "strictAspectRatioLock": {
+          "default": true,
+          "type": "boolean"
+        },
+        "lockedTripodOnly": {
+          "default": false,
+          "type": "boolean"
+        },
+        "defaultOpeningFraming": {
+          "default": "medium",
+          "type": "string",
+          "enum": [
+            "wide_establishing",
+            "medium",
+            "medium_closeup"
+          ]
+        },
+        "allowedCameraMoves": {
+          "default": [
+            "static",
+            "slow_push_in",
+            "gentle_pan"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enforce180DegreeAxis": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "aspectRatio",
+        "strictAspectRatioLock",
+        "lockedTripodOnly",
+        "defaultOpeningFraming",
+        "allowedCameraMoves",
+        "enforce180DegreeAxis"
+      ],
+      "additionalProperties": false
+    },
+    "motionSettings": {
+      "type": "object",
+      "properties": {
+        "maxOpticalFlow": {
+          "default": 7.5,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "i2vStaticPromptSubtraction": {
+          "default": true,
+          "type": "boolean"
+        },
+        "paperStopMotionFps": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 30
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxChainedContinuationShots": {
+          "default": 3,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "forbidLiquidMorphing": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "maxOpticalFlow",
+        "i2vStaticPromptSubtraction",
+        "paperStopMotionFps",
+        "maxChainedContinuationShots",
+        "forbidLiquidMorphing"
+      ],
+      "additionalProperties": false
+    },
+    "audioSettings": {
+      "type": "object",
+      "properties": {
+        "clockMode": {
+          "default": "voice",
+          "type": "string",
+          "enum": [
+            "voice",
+            "music_grid",
+            "reads"
+          ]
+        },
+        "language": {
+          "default": "vi",
+          "type": "string"
+        },
+        "targetWpm": {
+          "default": 145,
+          "type": "number",
+          "minimum": 80,
+          "maximum": 220
+        },
+        "targetIntegratedLufs": {
+          "default": -14,
+          "type": "number",
+          "minimum": -24,
+          "maximum": -9
+        },
+        "maxTruePeakDbtp": {
+          "default": -1,
+          "type": "number",
+          "maximum": 0
+        },
+        "bgmDuckUnderVoiceLinear": {
+          "default": 0.25,
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "lockedNarrationAudioKey": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "clockMode",
+        "language",
+        "targetWpm",
+        "targetIntegratedLufs",
+        "maxTruePeakDbtp",
+        "bgmDuckUnderVoiceLinear",
+        "lockedNarrationAudioKey"
+      ],
+      "additionalProperties": false
+    },
+    "assetIds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "handDrawnShots": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shotNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "sourceNarration": {
+            "type": "string"
+          },
+          "language": {
+            "default": "vi",
+            "type": "string"
+          },
+          "aspectRatio": {
+            "default": "9:16",
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1"
+            ]
+          },
+          "suggestedDurationSec": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 15
+          },
+          "semanticTurnType": {
+            "type": "string",
+            "enum": [
+              "hook_paradox",
+              "argument_turn",
+              "causal_change",
+              "concrete_example",
+              "conclusion_payoff"
+            ]
+          },
+          "visualMetaphor": {
+            "type": "object",
+            "properties": {
+              "relationCategory": {
+                "type": "string",
+                "enum": [
+                  "competition",
+                  "cost_drain",
+                  "verification",
+                  "choice_decision",
+                  "risk_pressure",
+                  "growth_compounding",
+                  "transformation"
+                ]
+              },
+              "metaphorSummary": {
+                "type": "string"
+              },
+              "spatialLayout": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relationCategory",
+              "metaphorSummary",
+              "spatialLayout"
+            ],
+            "additionalProperties": false
+          },
+          "onPaperKeyword": {
+            "type": "object",
+            "properties": {
+              "keywordText": {
+                "type": "string"
+              },
+              "placementZone": {
+                "type": "string",
+                "enum": [
+                  "upper_left",
+                  "upper_right",
+                  "side_margin",
+                  "beside_object",
+                  "none"
+                ]
+              },
+              "maxFrameHeightRatio": {
+                "default": 0.1,
+                "type": "number",
+                "minimum": 0.04,
+                "maximum": 0.12
+              },
+              "requiresDeterministicLayerFallback": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "keywordText",
+              "placementZone",
+              "maxFrameHeightRatio",
+              "requiresDeterministicLayerFallback"
+            ],
+            "additionalProperties": false
+          },
+          "captionSafeZone": {
+            "type": "object",
+            "properties": {
+              "bottomReservedRatio": {
+                "default": 0.15,
+                "type": "number",
+                "minimum": 0.12,
+                "maximum": 0.22
+              },
+              "verifiedArtworkClear": {
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bottomReservedRatio",
+              "verifiedArtworkClear"
+            ],
+            "additionalProperties": false
+          },
+          "imagePrompt": {
+            "type": "string",
+            "minLength": 20
+          },
+          "textFreeSafeImagePrompt": {
+            "type": "string",
+            "minLength": 20
+          },
+          "motionPrompt": {
+            "type": "string",
+            "minLength": 20
+          },
+          "entityAccuracyNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shotNumber",
+          "sourceNarration",
+          "language",
+          "aspectRatio",
+          "suggestedDurationSec",
+          "semanticTurnType",
+          "visualMetaphor",
+          "onPaperKeyword",
+          "captionSafeZone",
+          "imagePrompt",
+          "textFreeSafeImagePrompt",
+          "motionPrompt",
+          "entityAccuracyNote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cinematicPackage": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "aspectRatioLockBanner": {
+              "type": "string",
+              "minLength": 20
+            },
+            "storyBible": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "logline": {
+                  "type": "string"
+                },
+                "themeAndTurn": {
+                  "type": "string"
+                },
+                "lockedAspectRatio": {
+                  "type": "string",
+                  "enum": [
+                    "9:16",
+                    "16:9"
+                  ]
+                },
+                "language": {
+                  "type": "string"
+                },
+                "targetDurationSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "worldRules": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "continuityLaws": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "logline",
+                "themeAndTurn",
+                "lockedAspectRatio",
+                "language",
+                "targetDurationSec",
+                "worldRules",
+                "continuityLaws"
+              ],
+              "additionalProperties": false
+            },
+            "characterBibleIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "environmentBibleIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "propBibleIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "geoSpatialLayouts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "locationTag": {
+                    "type": "string"
+                  },
+                  "primaryLightDirection": {
+                    "type": "string"
+                  },
+                  "camera180AxisLine": {
+                    "type": "string"
+                  },
+                  "spatialAnchorsNorthSouthEastWest": {
+                    "minItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "locationTag",
+                  "primaryLightDirection",
+                  "camera180AxisLine",
+                  "spatialAnchorsNorthSouthEastWest"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "physicalRealismAudits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "shotId": {
+                    "type": "string"
+                  },
+                  "passed": {
+                    "type": "boolean"
+                  },
+                  "causalMechanismVerified": {
+                    "type": "string"
+                  },
+                  "repairedViolation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "shotId",
+                  "passed",
+                  "causalMechanismVerified",
+                  "repairedViolation"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "matchCutPlans": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "fromShotId": {
+                    "type": "string"
+                  },
+                  "toShotId": {
+                    "type": "string"
+                  },
+                  "sharedActionBoundary": {
+                    "type": "string"
+                  },
+                  "firstFrameStrategy": {
+                    "type": "string"
+                  },
+                  "lastFrameStrategy": {
+                    "type": "string"
+                  },
+                  "providerCapabilityNote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "fromShotId",
+                  "toShotId",
+                  "sharedActionBoundary",
+                  "firstFrameStrategy",
+                  "lastFrameStrategy",
+                  "providerCapabilityNote"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "aspectRatioLockBanner",
+            "storyBible",
+            "characterBibleIds",
+            "environmentBibleIds",
+            "propBibleIds",
+            "geoSpatialLayouts",
+            "physicalRealismAudits",
+            "matchCutPlans"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "default": "4.0",
+          "type": "string",
+          "const": "4.0"
+        },
+        "clockMode": {
+          "default": "voice",
+          "type": "string",
+          "enum": [
+            "voice",
+            "music_grid",
+            "reads"
+          ]
+        },
+        "aspectRatio": {
+          "default": "9:16",
+          "type": "string",
+          "enum": [
+            "9:16",
+            "16:9"
+          ]
+        },
+        "fps": {
+          "default": 24,
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 60
+        },
+        "totalDurationSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "narrativeBeats": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "beatIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "golden_hook",
+                  "context_setup",
+                  "escalation_mechanism",
+                  "climax_turn",
+                  "payoff_resolution"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "narrativeStartSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "narrativeEndSec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "beatIndex",
+              "role",
+              "summary",
+              "narrativeStartSec",
+              "narrativeEndSec"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "scenes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "sceneIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "beatId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "locationTag": {
+                "type": "string"
+              },
+              "timeOfDay": {
+                "default": "day",
+                "type": "string"
+              },
+              "narrationText": {
+                "type": "string"
+              },
+              "audioCueStartSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "audioCueEndSec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "shotIds": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "sceneIndex",
+              "beatId",
+              "title",
+              "locationTag",
+              "timeOfDay",
+              "narrationText",
+              "audioCueStartSec",
+              "audioCueEndSec",
+              "shotIds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "shots": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "shotIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "sceneId": {
+                "type": "string"
+              },
+              "plannedDurationSec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "framing": {
+                "type": "string",
+                "enum": [
+                  "extreme_wide",
+                  "wide_establishing",
+                  "medium",
+                  "medium_closeup",
+                  "closeup_insert"
+                ]
+              },
+              "cameraMove": {
+                "type": "string"
+              },
+              "cameraAngle": {
+                "default": "eye_level",
+                "type": "string"
+              },
+              "motionIntensity": {
+                "default": "restrained",
+                "type": "string",
+                "enum": [
+                  "locked_still",
+                  "micro_cutout",
+                  "restrained",
+                  "dynamic"
+                ]
+              },
+              "renderRoute": {
+                "type": "string",
+                "enum": [
+                  "PROVIDER_VIDEO_MODEL",
+                  "CODE_SANDBOX"
+                ]
+              },
+              "providerId": {
+                "default": "muse2api",
+                "type": "string"
+              },
+              "actionSummary": {
+                "type": "string"
+              },
+              "narrationExcerpt": {
+                "type": "string"
+              },
+              "activeAssetTags": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "assetContinuityStates": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "assetId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "canonicalTag": {
+                      "type": "string"
+                    },
+                    "assetType": {
+                      "type": "string",
+                      "enum": [
+                        "CHARACTER",
+                        "ENVIRONMENT",
+                        "PROP"
+                      ]
+                    },
+                    "costumeState": {
+                      "default": "canonical_default",
+                      "type": "string"
+                    },
+                    "propStateAndHolder": {
+                      "default": "at_rest",
+                      "type": "string"
+                    },
+                    "locationAnchor": {
+                      "default": "center_stage",
+                      "type": "string"
+                    },
+                    "physicalCondition": {
+                      "default": "intact_dry",
+                      "type": "string"
+                    },
+                    "screenDirectionFacing": {
+                      "default": "frontal",
+                      "type": "string",
+                      "enum": [
+                        "left_to_right",
+                        "right_to_left",
+                        "frontal",
+                        "three_quarter"
+                      ]
+                    },
+                    "continuityValid": {
+                      "default": true,
+                      "type": "boolean"
+                    },
+                    "continuityNotes": {
+                      "default": [],
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "assetId",
+                    "canonicalTag",
+                    "assetType",
+                    "costumeState",
+                    "propStateAndHolder",
+                    "locationAnchor",
+                    "physicalCondition",
+                    "screenDirectionFacing",
+                    "continuityValid",
+                    "continuityNotes"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "firstFramePlan": {
+                "type": "string"
+              },
+              "lastFramePlan": {
+                "type": "string"
+              },
+              "matchCutWithNext": {
+                "default": false,
+                "type": "boolean"
+              },
+              "compiledKeyframePrompt": {
+                "type": "string"
+              },
+              "compiledMotionPrompt": {
+                "type": "string"
+              },
+              "compiledNegativePrompt": {
+                "type": "string"
+              },
+              "codeProductionSpec": {
+                "default": null,
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "technology": {
+                        "type": "string",
+                        "enum": [
+                          "svg_procedural",
+                          "html_canvas_2d",
+                          "motion_graphics_kinetic",
+                          "remotion_composition"
+                        ]
+                      },
+                      "provenance": {
+                        "type": "string",
+                        "enum": [
+                          "trusted_builtin",
+                          "owner_authored_sandboxed",
+                          "untrusted_reference_metadata"
+                        ]
+                      },
+                      "routingReason": {
+                        "type": "string"
+                      },
+                      "fps": {
+                        "default": 24,
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 60
+                      },
+                      "width": {
+                        "default": 1080,
+                        "type": "integer",
+                        "minimum": 240,
+                        "maximum": 3840
+                      },
+                      "height": {
+                        "default": 1920,
+                        "type": "integer",
+                        "minimum": 240,
+                        "maximum": 3840
+                      },
+                      "durationSec": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 120
+                      },
+                      "seed": {
+                        "default": 42,
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "declarativePayload": {
+                        "type": "object",
+                        "properties": {
+                          "backgroundHex": {
+                            "default": "#F8F6EF",
+                            "type": "string",
+                            "pattern": "^#[0-9A-Fa-f]{6}$"
+                          },
+                          "primaryInkHex": {
+                            "default": "#18181B",
+                            "type": "string",
+                            "pattern": "^#[0-9A-Fa-f]{6}$"
+                          },
+                          "accentHex": {
+                            "default": "#E63946",
+                            "type": "string",
+                            "pattern": "^#[0-9A-Fa-f]{6}$"
+                          },
+                          "headline": {
+                            "default": "",
+                            "type": "string"
+                          },
+                          "subheadline": {
+                            "default": "",
+                            "type": "string"
+                          },
+                          "diagramNodes": {
+                            "default": [],
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "dataSeries": {
+                            "default": [],
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "stickmanPose": {
+                            "default": "explain",
+                            "type": "string",
+                            "enum": [
+                              "explain",
+                              "point_chart",
+                              "think",
+                              "celebrate",
+                              "none"
+                            ]
+                          },
+                          "crtScanlines": {
+                            "default": false,
+                            "type": "boolean"
+                          },
+                          "singlePenProgressiveDraw": {
+                            "default": false,
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "backgroundHex",
+                          "primaryInkHex",
+                          "accentHex",
+                          "headline",
+                          "subheadline",
+                          "diagramNodes",
+                          "dataSeries",
+                          "stickmanPose",
+                          "crtScanlines",
+                          "singlePenProgressiveDraw"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "customRenderExpressionJs": {
+                        "default": null,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "technology",
+                      "provenance",
+                      "routingReason",
+                      "fps",
+                      "width",
+                      "height",
+                      "durationSec",
+                      "seed",
+                      "declarativePayload",
+                      "customRenderExpressionJs"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "storyboardPreviewKey": {
+                "default": null,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "revisionCount": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "shotIndex",
+              "sceneId",
+              "plannedDurationSec",
+              "framing",
+              "cameraMove",
+              "cameraAngle",
+              "motionIntensity",
+              "renderRoute",
+              "providerId",
+              "actionSummary",
+              "narrationExcerpt",
+              "activeAssetTags",
+              "assetContinuityStates",
+              "firstFramePlan",
+              "lastFramePlan",
+              "matchCutWithNext",
+              "compiledKeyframePrompt",
+              "compiledMotionPrompt",
+              "compiledNegativePrompt",
+              "codeProductionSpec",
+              "storyboardPreviewKey",
+              "revisionCount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "providerGenerationClips": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "clipIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "providerId": {
+                "type": "string"
+              },
+              "generationMode": {
+                "type": "string",
+                "enum": [
+                  "single_shot_keyframe_i2v",
+                  "multi_shot_single_generation",
+                  "flf2v_bounded",
+                  "deterministic_code_sandbox"
+                ]
+              },
+              "coveredShotIds": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rawGeneratedDurationSec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "aspectRatio": {
+                "type": "string",
+                "enum": [
+                  "9:16",
+                  "16:9"
+                ]
+              },
+              "providerPrompt": {
+                "type": "string"
+              },
+              "providerAdaptationNote": {
+                "type": "string"
+              },
+              "status": {
+                "default": "planned",
+                "type": "string",
+                "enum": [
+                  "planned",
+                  "rendered",
+                  "failed"
+                ]
+              },
+              "artifactStorageKey": {
+                "default": null,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "clipIndex",
+              "providerId",
+              "generationMode",
+              "coveredShotIds",
+              "rawGeneratedDurationSec",
+              "aspectRatio",
+              "providerPrompt",
+              "providerAdaptationNote",
+              "status",
+              "artifactStorageKey"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "finalEditSegments": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "segmentIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "shotId": {
+                "type": "string"
+              },
+              "sceneId": {
+                "type": "string"
+              },
+              "generationClipId": {
+                "type": "string"
+              },
+              "sourceTrimInSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "sourceTrimOutSec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "timelineStartSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "timelineEndSec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "transitionIn": {
+                "default": "hard_cut",
+                "type": "string",
+                "enum": [
+                  "hard_cut",
+                  "match_cut",
+                  "gentle_dissolve"
+                ]
+              },
+              "captionText": {
+                "default": "",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "segmentIndex",
+              "shotId",
+              "sceneId",
+              "generationClipId",
+              "sourceTrimInSec",
+              "sourceTrimOutSec",
+              "timelineStartSec",
+              "timelineEndSec",
+              "transitionIn",
+              "captionText"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "clockMode",
+        "aspectRatio",
+        "fps",
+        "totalDurationSec",
+        "narrativeBeats",
+        "scenes",
+        "shots",
+        "providerGenerationClips",
+        "finalEditSegments"
+      ],
+      "additionalProperties": false
+    },
+    "regenerationHistory": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shotId": {
+            "type": "string"
+          },
+          "previousRevision": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "newRevision": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "reason": {
+            "type": "string"
+          },
+          "regeneratedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shotId",
+          "previousRevision",
+          "newRevision",
+          "reason",
+          "regeneratedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "masterPreviewVideoKey": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "projectId",
+    "nicheId",
+    "genreSlug",
+    "dnaTemplateId",
+    "pinnedDnaVersionId",
+    "productionMode",
+    "styleEngine",
+    "selectedStickmanStyleId",
+    "providerId",
+    "scriptInputLevel",
+    "creativeBriefInput",
+    "validatedScriptText",
+    "isScriptLocked",
+    "lockedScriptSha256",
+    "audioCueTimestamps",
+    "currentStage",
+    "completedStages",
+    "requiredApprovalGates",
+    "approvedGates",
+    "productionApproved",
+    "cameraSettings",
+    "motionSettings",
+    "audioSettings",
+    "assetIds",
+    "handDrawnShots",
+    "cinematicPackage",
+    "timeline",
+    "regenerationHistory",
+    "masterPreviewVideoKey",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

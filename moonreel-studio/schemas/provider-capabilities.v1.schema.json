@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "providerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isDefault": {
+      "default": false,
+      "type": "boolean"
+    },
+    "isOptional": {
+      "default": true,
+      "type": "boolean"
+    },
+    "executionBoundary": {
+      "type": "string",
+      "enum": [
+        "docker_http_bridge",
+        "external_gpu_api",
+        "cloud_http_api",
+        "local_cpu_worker"
+      ]
+    },
+    "requiresGpu": {
+      "default": false,
+      "type": "boolean"
+    },
+    "supportsChat": {
+      "type": "boolean"
+    },
+    "supportsImageGeneration": {
+      "type": "boolean"
+    },
+    "supportsVideoGeneration": {
+      "type": "boolean"
+    },
+    "supportsFirstFrame": {
+      "type": "boolean"
+    },
+    "supportsLastFrame": {
+      "type": "boolean"
+    },
+    "supportsMultiReferenceImages": {
+      "type": "boolean"
+    },
+    "maxReferenceImages": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "supportsNativeAudio": {
+      "type": "boolean"
+    },
+    "supportsAutonomousWebLinks": {
+      "type": "boolean"
+    },
+    "supportedAspectRatios": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "9:16",
+          "16:9",
+          "1:1",
+          "4:3",
+          "3:4"
+        ]
+      }
+    },
+    "minClipDurationSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "maxClipDurationSeconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "maxPromptChars": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "nativeVerticalResolution": {
+      "type": "object",
+      "properties": {
+        "w": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "h": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "w",
+        "h"
+      ],
+      "additionalProperties": false
+    },
+    "nativeHorizontalResolution": {
+      "type": "object",
+      "properties": {
+        "w": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "h": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "w",
+        "h"
+      ],
+      "additionalProperties": false
+    },
+    "requiresAsciiSafePrompt": {
+      "default": false,
+      "type": "boolean"
+    },
+    "strictContentFilter": {
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "providerId",
+    "displayName",
+    "isDefault",
+    "isOptional",
+    "executionBoundary",
+    "requiresGpu",
+    "supportsChat",
+    "supportsImageGeneration",
+    "supportsVideoGeneration",
+    "supportsFirstFrame",
+    "supportsLastFrame",
+    "supportsMultiReferenceImages",
+    "maxReferenceImages",
+    "supportsNativeAudio",
+    "supportsAutonomousWebLinks",
+    "supportedAspectRatios",
+    "minClipDurationSeconds",
+    "maxClipDurationSeconds",
+    "maxPromptChars",
+    "nativeVerticalResolution",
+    "nativeHorizontalResolution",
+    "requiresAsciiSafePrompt",
+    "strictContentFilter"
+  ],
+  "additionalProperties": false
+}

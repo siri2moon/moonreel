@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "enableReferenceAnalyzer": {
+      "default": true,
+      "type": "boolean"
+    },
+    "enableReaStemModels": {
+      "default": false,
+      "type": "boolean"
+    },
+    "enableStickmanEngine": {
+      "default": true,
+      "type": "boolean"
+    },
+    "enableCodeMotionEngine": {
+      "default": true,
+      "type": "boolean"
+    },
+    "enableComfyUiProvider": {
+      "default": false,
+      "type": "boolean"
+    },
+    "enableStockMediaProvider": {
+      "default": false,
+      "type": "boolean"
+    },
+    "enableEdgeTtsProvider": {
+      "default": false,
+      "type": "boolean"
+    },
+    "enableBurnedSatoriSubtitles": {
+      "default": true,
+      "type": "boolean"
+    },
+    "enableClipIdentityTriage": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "enableReferenceAnalyzer",
+    "enableReaStemModels",
+    "enableStickmanEngine",
+    "enableCodeMotionEngine",
+    "enableComfyUiProvider",
+    "enableStockMediaProvider",
+    "enableEdgeTtsProvider",
+    "enableBurnedSatoriSubtitles",
+    "enableClipIdentityTriage"
+  ],
+  "additionalProperties": false
+}

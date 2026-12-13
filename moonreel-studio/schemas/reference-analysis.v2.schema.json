@@ -1,0 +1,1701 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputSource": {
+      "type": "string",
+      "enum": [
+        "local_upload",
+        "public_url",
+        "videomd_import",
+        "moonreel_video"
+      ]
+    },
+    "sourceUrl": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "moonreelProjectId": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "videoStorageKey": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "storyboardStorageKey": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "videomdStorageKey": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 16
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "analyzing",
+        "ready",
+        "failed"
+      ]
+    },
+    "error": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "processingTimeMs": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0
+    },
+    "stages": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stageNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "stageKey": {
+            "type": "string"
+          },
+          "labelEn": {
+            "type": "string"
+          },
+          "labelVi": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "completed",
+              "skipped",
+              "failed"
+            ]
+          },
+          "durationMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stageNumber",
+          "stageKey",
+          "labelEn",
+          "labelVi",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mediaInfo": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "formatName": {
+              "type": "string"
+            },
+            "videoCodec": {
+              "type": "string"
+            },
+            "audioCodec": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "aspectRatio": {
+              "type": "string",
+              "enum": [
+                "9:16",
+                "16:9",
+                "1:1"
+              ]
+            },
+            "fps": {
+              "type": "number",
+              "minimum": 0
+            },
+            "durationSec": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hasAudio": {
+              "type": "boolean"
+            },
+            "embeddedTags": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "required": [
+            "filename",
+            "byteSize",
+            "formatName",
+            "videoCodec",
+            "audioCodec",
+            "width",
+            "height",
+            "aspectRatio",
+            "fps",
+            "durationSec",
+            "hasAudio",
+            "embeddedTags"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "shots": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "durationSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "transitionIn": {
+            "default": "cut",
+            "type": "string"
+          },
+          "cameraMove": {
+            "default": "static",
+            "type": "string"
+          },
+          "reaBaseLabel": {
+            "type": "string"
+          },
+          "reaBaseConfidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reaDeterministicProbs": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "visualFamilyProbs": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topVisualFamily": {
+            "type": "string"
+          },
+          "topVisualFamilyConfidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "epistemicStatus": {
+            "default": "INFERRED",
+            "type": "string",
+            "enum": [
+              "OBSERVED",
+              "MEASURED",
+              "INFERRED",
+              "USER_CONFIRMED",
+              "UNKNOWN"
+            ]
+          },
+          "uncertaintyReasons": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contactSheetKey": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "firstFrameKey": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastFrameKey": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adaptiveKeyframes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "timeSec": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "storageKey": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "role",
+                "timeSec",
+                "storageKey"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "motion": {
+            "type": "object",
+            "properties": {
+              "opticalFlowMean": {
+                "type": "number",
+                "minimum": 0
+              },
+              "opticalFlowPeak": {
+                "type": "number",
+                "minimum": 0
+              },
+              "steppedCadenceRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kenBurnsScore": {
+                "type": "number",
+                "minimum": 0
+              },
+              "dupRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "zoomPerSec": {
+                "type": "number"
+              },
+              "panPxPerSec": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "opticalFlowMean",
+              "opticalFlowPeak",
+              "steppedCadenceRatio",
+              "kenBurnsScore",
+              "dupRatio",
+              "zoomPerSec",
+              "panPxPerSec"
+            ],
+            "additionalProperties": false
+          },
+          "visualSemantics": {
+            "type": "object",
+            "properties": {
+              "warmPaperRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "whiteGroundRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "darkGroundRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "thinStrokeRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "edgeDensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "flatFillRatio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "highFreqGrainSigma": {
+                "type": "number",
+                "minimum": 0
+              },
+              "saturationMean": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "saturationStd": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "luminanceMean": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "luminanceContrast": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "colorTemperature": {
+                "type": "string",
+                "enum": [
+                  "warm",
+                  "neutral",
+                  "cool"
+                ]
+              },
+              "dominantHexPalette": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "accentColorCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "warmPaperRatio",
+              "whiteGroundRatio",
+              "darkGroundRatio",
+              "thinStrokeRatio",
+              "edgeDensity",
+              "flatFillRatio",
+              "highFreqGrainSigma",
+              "saturationMean",
+              "saturationStd",
+              "luminanceMean",
+              "luminanceContrast",
+              "colorTemperature",
+              "dominantHexPalette",
+              "accentColorCount"
+            ],
+            "additionalProperties": false
+          },
+          "ocrItems": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "bboxNorm": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "normalizedHeightPx1080": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "contrastRatio": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "zone": {
+                  "type": "string",
+                  "enum": [
+                    "top_header",
+                    "center_canvas",
+                    "bottom_subtitle_band"
+                  ]
+                },
+                "shotIndex": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "timeSec": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "text",
+                "confidence",
+                "bboxNorm",
+                "normalizedHeightPx1080",
+                "contrastRatio",
+                "zone"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "index",
+          "id",
+          "startSec",
+          "endSec",
+          "durationSec",
+          "transitionIn",
+          "cameraMove",
+          "reaBaseLabel",
+          "reaBaseConfidence",
+          "reaDeterministicProbs",
+          "visualFamilyProbs",
+          "topVisualFamily",
+          "topVisualFamilyConfidence",
+          "epistemicStatus",
+          "uncertaintyReasons",
+          "contactSheetKey",
+          "firstFrameKey",
+          "lastFrameKey",
+          "adaptiveKeyframes",
+          "motion",
+          "visualSemantics",
+          "ocrItems"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "speech": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "epistemicStatus": {
+              "type": "string",
+              "enum": [
+                "OBSERVED",
+                "MEASURED",
+                "INFERRED",
+                "USER_CONFIRMED",
+                "UNKNOWN"
+              ]
+            },
+            "cues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "startSec": {
+                    "type": "number"
+                  },
+                  "endSec": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "startSec",
+                  "endSec",
+                  "text",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "vadSegments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "startSec": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "endSec": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "startSec",
+                  "endSec"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "epistemicStatus",
+            "cues",
+            "vadSegments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audioSummary": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "hasAudio": {
+              "type": "boolean"
+            },
+            "integratedLufs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "loudnessRangeLu": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "truePeakDbtp": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "silenceRatio": {
+              "type": "number"
+            },
+            "speechBandActivityRatio": {
+              "type": "number"
+            },
+            "spectralCentroidHz": {
+              "type": "number"
+            },
+            "estimatedTempoBpm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "cutAlignedTransients": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "hasAudio",
+            "integratedLufs",
+            "loudnessRangeLu",
+            "truePeakDbtp",
+            "silenceRatio",
+            "speechBandActivityRatio",
+            "spectralCentroidHz",
+            "estimatedTempoBpm",
+            "cutAlignedTransients"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidenceLedger": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claimKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titleEn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titleVi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valueSummary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "epistemicStatus": {
+            "type": "string",
+            "enum": [
+              "OBSERVED",
+              "MEASURED",
+              "INFERRED",
+              "USER_CONFIRMED",
+              "UNKNOWN"
+            ]
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timestamps": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "startSec": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "endSec": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "startSec",
+                "endSec"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "supportingKeyframes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tool": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rawMetrics": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "stage",
+              "tool",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "uncertaintyNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "claimKey",
+          "titleEn",
+          "titleVi",
+          "valueSummary",
+          "epistemicStatus",
+          "confidence",
+          "timestamps",
+          "supportingKeyframes",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "classification": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "axes": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "contentDomain",
+                  "mainGenre",
+                  "subgenre",
+                  "microgenre",
+                  "narrativeFormat",
+                  "visualMedium",
+                  "artStyle",
+                  "productionMethod",
+                  "motionTechnique",
+                  "cameraGrammar",
+                  "editingGrammar",
+                  "audioTreatment",
+                  "targetPlatform"
+                ]
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "axis": {
+                    "type": "string",
+                    "enum": [
+                      "contentDomain",
+                      "mainGenre",
+                      "subgenre",
+                      "microgenre",
+                      "narrativeFormat",
+                      "visualMedium",
+                      "artStyle",
+                      "productionMethod",
+                      "motionTechnique",
+                      "cameraGrammar",
+                      "editingGrammar",
+                      "audioTreatment",
+                      "targetPlatform"
+                    ]
+                  },
+                  "labels": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "labelEn": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "labelVi": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "confidence": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "epistemicStatus": {
+                          "type": "string",
+                          "enum": [
+                            "OBSERVED",
+                            "MEASURED",
+                            "INFERRED",
+                            "USER_CONFIRMED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "rationale": {
+                          "default": "",
+                          "type": "string"
+                        },
+                        "isProposedNewNode": {
+                          "default": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "labelEn",
+                        "labelVi",
+                        "confidence",
+                        "epistemicStatus",
+                        "rationale",
+                        "isProposedNewNode"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "isHybrid": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "epistemicStatus": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED",
+                      "MEASURED",
+                      "INFERRED",
+                      "USER_CONFIRMED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "axis",
+                  "labels",
+                  "isHybrid",
+                  "epistemicStatus"
+                ],
+                "additionalProperties": false
+              },
+              "required": [
+                "contentDomain",
+                "mainGenre",
+                "subgenre",
+                "microgenre",
+                "narrativeFormat",
+                "visualMedium",
+                "artStyle",
+                "productionMethod",
+                "motionTechnique",
+                "cameraGrammar",
+                "editingGrammar",
+                "audioTreatment",
+                "targetPlatform"
+              ]
+            },
+            "visualProductionFamilies": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "labelEn": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "labelVi": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "confidence": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "epistemicStatus": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED",
+                      "MEASURED",
+                      "INFERRED",
+                      "USER_CONFIRMED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "isProposedNewNode": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "slug",
+                  "labelEn",
+                  "labelVi",
+                  "confidence",
+                  "epistemicStatus",
+                  "rationale",
+                  "isProposedNewNode"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "isHybridStyle": {
+              "default": false,
+              "type": "boolean"
+            },
+            "hybridSummary": {
+              "default": "",
+              "type": "string"
+            },
+            "proposedNewNodes": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "axis": {
+                    "type": "string",
+                    "enum": [
+                      "contentDomain",
+                      "mainGenre",
+                      "subgenre",
+                      "microgenre",
+                      "narrativeFormat",
+                      "visualMedium",
+                      "artStyle",
+                      "productionMethod",
+                      "motionTechnique",
+                      "cameraGrammar",
+                      "editingGrammar",
+                      "audioTreatment",
+                      "targetPlatform"
+                    ]
+                  },
+                  "proposedSlug": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "labelEn": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "labelVi": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "parentSlug": {
+                    "default": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "triggerEvidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "axis",
+                  "proposedSlug",
+                  "labelEn",
+                  "labelVi",
+                  "parentSlug",
+                  "triggerEvidence",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "lastEditedByUserAt": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "axes",
+            "visualProductionFamilies",
+            "isHybridStyle",
+            "hybridSummary",
+            "proposedNewNodes",
+            "lastEditedByUserAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recipe": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "recipeVersion": {
+              "type": "string",
+              "const": "2.0"
+            },
+            "providerNeutralSummary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "categoryDistinctives": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mustRemainConsistent": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mayVaryFreely": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "shotConstructionRules": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "shotDurationDistribution": {
+              "type": "object",
+              "properties": {
+                "shotCount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "totalDurationSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "cutsPerMinute": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "p25Sec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "medianSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "meanSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "p75Sec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "maxSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "stdDevSec": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "buckets": {
+                  "type": "object",
+                  "properties": {
+                    "rapidUnder2s": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "short2to4s": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "medium4to7s": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "longOver7s": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "rapidUnder2s",
+                    "short2to4s",
+                    "medium4to7s",
+                    "longOver7s"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "shotCount",
+                "totalDurationSec",
+                "cutsPerMinute",
+                "minSec",
+                "p25Sec",
+                "medianSec",
+                "meanSec",
+                "p75Sec",
+                "maxSec",
+                "stdDevSec",
+                "buckets"
+              ],
+              "additionalProperties": false
+            },
+            "cameraFramingPatterns": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "characterMovementPatterns": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "colorAndLightingPatterns": {
+              "type": "object",
+              "properties": {
+                "dominantPaletteRoles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sampleNeutralizedHexes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "colorTemperature": {
+                  "type": "string",
+                  "enum": [
+                    "warm",
+                    "neutral",
+                    "cool"
+                  ]
+                },
+                "contrastProfile": {
+                  "type": "string"
+                },
+                "lightingNotes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "dominantPaletteRoles",
+                "sampleNeutralizedHexes",
+                "colorTemperature",
+                "contrastProfile",
+                "lightingNotes"
+              ],
+              "additionalProperties": false
+            },
+            "emotionalProgression": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "phase": {
+                    "type": "string",
+                    "enum": [
+                      "hook",
+                      "setup",
+                      "escalation",
+                      "climax",
+                      "resolution"
+                    ]
+                  },
+                  "windowPct": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "pacingNote": {
+                    "type": "string"
+                  },
+                  "visualAudioCue": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "phase",
+                  "windowPct",
+                  "pacingNote",
+                  "visualAudioCue"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "transitionPatterns": {
+              "type": "object",
+              "properties": {
+                "dominantTransitions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "cutCadenceRule": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "dominantTransitions",
+                "cutCadenceRule"
+              ],
+              "additionalProperties": false
+            },
+            "narrationAndSoundDesign": {
+              "type": "object",
+              "properties": {
+                "voiceCoverageRatio": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "silenceRatio": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "measuredLoudnessLufs": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "targetLoudnessLufs": {
+                  "default": -14,
+                  "type": "number"
+                },
+                "estimatedTempoBpm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "audioRoleNotes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "voiceCoverageRatio",
+                "silenceRatio",
+                "measuredLoudnessLufs",
+                "targetLoudnessLufs",
+                "estimatedTempoBpm",
+                "audioRoleNotes"
+              ],
+              "additionalProperties": false
+            },
+            "likelyProductionTechniques": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "technique": {
+                    "type": "string"
+                  },
+                  "probability": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "epistemicStatus": {
+                    "type": "string",
+                    "enum": [
+                      "OBSERVED",
+                      "MEASURED",
+                      "INFERRED",
+                      "USER_CONFIRMED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "technique",
+                  "probability",
+                  "epistemicStatus",
+                  "rationale"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "museFeasibility": {
+              "type": "object",
+              "properties": {
+                "score0to100": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "verdict": {
+                  "type": "string",
+                  "enum": [
+                    "native_fit",
+                    "achievable_with_workarounds",
+                    "hybrid_recommended",
+                    "poor_fit"
+                  ]
+                },
+                "nativeStrengths": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "muse2ApiConstraints": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "recommendedWorkarounds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "recommendedCompanionEngines": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "score0to100",
+                "verdict",
+                "nativeStrengths",
+                "muse2ApiConstraints",
+                "recommendedWorkarounds",
+                "recommendedCompanionEngines"
+              ],
+              "additionalProperties": false
+            },
+            "quarantinedReferenceSpecificContent": {
+              "type": "object",
+              "properties": {
+                "detectedOnScreenTextLiterals": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "detectedTranscriptSnippets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sourceFilename": {
+                  "type": "string"
+                },
+                "sourceUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "quarantineNotice": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "detectedOnScreenTextLiterals",
+                "detectedTranscriptSnippets",
+                "sourceFilename",
+                "sourceUrl",
+                "quarantineNotice"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "recipeVersion",
+            "providerNeutralSummary",
+            "categoryDistinctives",
+            "mustRemainConsistent",
+            "mayVaryFreely",
+            "shotConstructionRules",
+            "shotDurationDistribution",
+            "cameraFramingPatterns",
+            "characterMovementPatterns",
+            "colorAndLightingPatterns",
+            "emotionalProgression",
+            "transitionPatterns",
+            "narrationAndSoundDesign",
+            "likelyProductionTechniques",
+            "museFeasibility",
+            "quarantinedReferenceSpecificContent"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "videomdText": {
+      "default": "",
+      "type": "string"
+    },
+    "unsupportedCapabilities": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capability": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "capability",
+          "status",
+          "impact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "savedDnaId": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "inputSource",
+    "sourceUrl",
+    "moonreelProjectId",
+    "videoStorageKey",
+    "storyboardStorageKey",
+    "videomdStorageKey",
+    "sha256",
+    "status",
+    "error",
+    "processingTimeMs",
+    "stages",
+    "mediaInfo",
+    "shots",
+    "speech",
+    "audioSummary",
+    "evidenceLedger",
+    "classification",
+    "recipe",
+    "videomdText",
+    "unsupportedCapabilities",
+    "savedDnaId",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

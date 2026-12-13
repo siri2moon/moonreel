@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel Universal Multi-Entity Consistency Asset Schema v4.0",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "canonicalTag": {
+      "type": "string",
+      "pattern": "^@(char|env|prop)_[a-z0-9_]+$"
+    },
+    "assetType": {
+      "type": "string",
+      "enum": [
+        "CHARACTER",
+        "ENVIRONMENT",
+        "PROP"
+      ]
+    },
+    "linkedMoonReelCharacterId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonicalDescription": {
+      "type": "string",
+      "minLength": 10
+    },
+    "scaleAnchor": {
+      "type": "object",
+      "properties": {
+        "actualHeightOrSize": {
+          "type": "string"
+        },
+        "everydayComparison": {
+          "type": "string"
+        },
+        "humanReferenceRatio": {
+          "default": 1,
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "isNonStandardScale": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "actualHeightOrSize",
+        "everydayComparison",
+        "humanReferenceRatio",
+        "isNonStandardScale"
+      ],
+      "additionalProperties": false
+    },
+    "referenceAssets": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "turnaround_sheet",
+              "emotion_sheet",
+              "angle_3_4_location",
+              "prop_hero_state",
+              "prop_variant_state"
+            ]
+          },
+          "storageKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aspectRatio": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1"
+            ]
+          },
+          "aspectRatioLockedAndVerified": {
+            "default": true,
+            "type": "boolean"
+          },
+          "generationPrompt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "storageKey",
+          "aspectRatio",
+          "aspectRatioLockedAndVerified",
+          "generationPrompt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "versionNumber": {
+      "default": 1,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "versionHistory": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "versionNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "canonicalDescription": {
+            "type": "string"
+          },
+          "approvedVisualAttributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowedVariationRules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbiddenVariationRules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changeReason": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "versionNumber",
+          "canonicalDescription",
+          "approvedVisualAttributes",
+          "allowedVariationRules",
+          "forbiddenVariationRules",
+          "changeReason",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "approvedVisualAttributes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedVariationRules": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbiddenVariationRules": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "usageHistory": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sceneId": {
+            "type": "string"
+          },
+          "shotId": {
+            "type": "string"
+          },
+          "appliedStateSummary": {
+            "type": "string"
+          },
+          "usedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "projectId",
+          "sceneId",
+          "shotId",
+          "appliedStateSummary",
+          "usedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "canonicalTag",
+    "assetType",
+    "linkedMoonReelCharacterId",
+    "name",
+    "canonicalDescription",
+    "scaleAnchor",
+    "referenceAssets",
+    "versionNumber",
+    "versionHistory",
+    "approvedVisualAttributes",
+    "allowedVariationRules",
+    "forbiddenVariationRules",
+    "usageHistory",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

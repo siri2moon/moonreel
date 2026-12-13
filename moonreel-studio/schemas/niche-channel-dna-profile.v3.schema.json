@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel Niche Channel DNA Production Profile Schema v3.0",
+  "type": "object",
+  "properties": {
+    "nicheId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "compatibleTemplateIds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      }
+    },
+    "defaultTemplateId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "defaultGenreSlug": {
+      "default": "education",
+      "type": "string"
+    },
+    "defaultStylePresetId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "defaultProductionWorkflow": {
+      "default": "muse_keyframe_first",
+      "type": "string",
+      "enum": [
+        "muse_keyframe_first",
+        "stickman_mode_a",
+        "stickman_mode_b",
+        "code_motion_deterministic",
+        "comfyui_flf2v",
+        "stock_broll_hybrid"
+      ]
+    },
+    "defaultAspectRatio": {
+      "default": "9:16",
+      "type": "string",
+      "enum": [
+        "9:16",
+        "16:9"
+      ]
+    },
+    "defaultLanguage": {
+      "default": "Vietnamese",
+      "type": "string"
+    },
+    "brandAssets": {
+      "default": {
+        "brandName": "",
+        "logoStorageKey": null,
+        "accentHex": "#D6B783",
+        "secondaryHex": "#141824",
+        "watermarkPolicy": "none"
+      },
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "default": "",
+          "type": "string"
+        },
+        "logoStorageKey": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accentHex": {
+          "default": "#D6B783",
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "secondaryHex": {
+          "default": "#141824",
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "watermarkPolicy": {
+          "default": "none",
+          "type": "string",
+          "enum": [
+            "none",
+            "corner_subtle",
+            "end_card_only"
+          ]
+        }
+      },
+      "required": [
+        "brandName",
+        "logoStorageKey",
+        "accentHex",
+        "secondaryHex",
+        "watermarkPolicy"
+      ],
+      "additionalProperties": false
+    },
+    "defaultProviderId": {
+      "default": "muse2api",
+      "type": "string"
+    },
+    "customMotionRestrictions": {
+      "default": {
+        "lockedTripodOnly": false,
+        "maxOpticalFlow": null,
+        "bannedCameraMoves": [],
+        "maxChainedScenes": 3
+      },
+      "type": "object",
+      "properties": {
+        "lockedTripodOnly": {
+          "default": false,
+          "type": "boolean"
+        },
+        "maxOpticalFlow": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bannedCameraMoves": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxChainedScenes": {
+          "default": 3,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "lockedTripodOnly",
+        "maxOpticalFlow",
+        "bannedCameraMoves",
+        "maxChainedScenes"
+      ],
+      "additionalProperties": false
+    },
+    "defaultQualityThresholds": {
+      "default": {
+        "minDnaAlignmentScore": 82,
+        "targetIntegratedLufs": -14,
+        "maxTruePeakDbtp": -1,
+        "minHookContrastRatio": 7,
+        "requireAntiCloneOriginality": true
+      },
+      "type": "object",
+      "properties": {
+        "minDnaAlignmentScore": {
+          "default": 82,
+          "type": "number",
+          "minimum": 50,
+          "maximum": 100
+        },
+        "targetIntegratedLufs": {
+          "default": -14,
+          "type": "number",
+          "minimum": -24,
+          "maximum": -9
+        },
+        "maxTruePeakDbtp": {
+          "default": -1,
+          "type": "number",
+          "maximum": 0
+        },
+        "minHookContrastRatio": {
+          "default": 7,
+          "type": "number",
+          "minimum": 3,
+          "maximum": 21
+        },
+        "requireAntiCloneOriginality": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "minDnaAlignmentScore",
+        "targetIntegratedLufs",
+        "maxTruePeakDbtp",
+        "minHookContrastRatio",
+        "requireAntiCloneOriginality"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "nicheId",
+    "compatibleTemplateIds",
+    "defaultTemplateId",
+    "defaultGenreSlug",
+    "defaultStylePresetId",
+    "defaultProductionWorkflow",
+    "defaultAspectRatio",
+    "defaultLanguage",
+    "brandAssets",
+    "defaultProviderId",
+    "customMotionRestrictions",
+    "defaultQualityThresholds"
+  ],
+  "additionalProperties": false
+}

@@ -63,6 +63,10 @@ import { CAST_CHECK_ATTEMPTS, castCheckAvailable, castLimits, castProblem } from
 import { cameraStillness, extractLastFrame, mediaDuration, renderFinal, renderLoop, renderSong, sampleFrames } from "./render";
 import { captionCues, renderShort, SHORT_MAX_SECONDS, SHORT_MIN_SECONDS } from "./shorts";
 import { composeThumbnail, THUMBNAIL_STYLES, type ThumbnailStyle } from "./thumbnail";
+import {
+  compileShotPacketsFromApprovedDnaWithTrace,
+  getPinnedDnaForProject,
+} from "@/lib/video-dna/dna-execution-binder";
 import { synthesizeNarration } from "./voiceover";
 
 function message(err: unknown) {
@@ -268,10 +272,20 @@ export async function generateScript(projectId: string) {
   if (!project) return;
   const cast = castOf(project);
 
+  const pinnedDna = await getPinnedDnaForProject(projectId);
+  const dnaScriptAddendum = pinnedDna
+    ? `\n[APPROVED VIDEO DNA RULES: genre=${pinnedDna.dna.content.params.mainGenreSlug}, hook<=${pinnedDna.dna.narrative.params.hookDeadlineSec}s, medium=${pinnedDna.dna.visual.params.mediumDescriptor}${pinnedDna.dna.visual.params.fixedCanvasHex ? `, fixedCanvas=${pinnedDna.dna.visual.params.fixedCanvasHex}` : ""}, camera=${pinnedDna.dna.camera.params.lockedTripodOnly ? "static tripod only" : pinnedDna.dna.camera.params.allowedCameraMoves.join("/")}]`
+    : "";
+
   try {
     const written = await writeScript({
       // A video may ask for more or fewer scenes than its niche; the prompts read it from here.
-      niche: { ...project.niche, sceneCount: project.sceneCount ?? project.niche.sceneCount },
+      niche: {
+        ...project.niche,
+        sceneCount: project.sceneCount ?? project.niche.sceneCount,
+        scriptInstructions: `${project.niche.scriptInstructions}${dnaScriptAddendum}`,
+        visualStyle: pinnedDna ? pinnedDna.dna.visual.params.mediumDescriptor : project.niche.visualStyle,
+      },
       cast,
       topic: project.topic,
       aspectRatio: project.aspectRatio,
@@ -455,6 +469,35 @@ export async function produceScene(sceneId: string) {
   const onScreen = sceneCharacters(scene, cast);
   const provider = getProvider();
   const prefix = `projects/${project.id}/scenes/${String(scene.index).padStart(2, "0")}`;
+  const pinnedDna = await getPinnedDnaForProject(project.id);
+  const dnaTraceForShot = pinnedDna
+    ? await compileShotPacketsFromApprovedDnaWithTrace({
+        dna: pinnedDna.dna,
+        pinnedDnaVersionId: pinnedDna.pinnedVersionId,
+        dnaTemplateId: pinnedDna.templateId,
+        projectId: project.id,
+        assetBible: {
+          characters: onScreen.map((c) => ({
+            assetTag: `@char_${c.name.toLowerCase().replace(/[^a-z0-9]+/g, "_") || "cast"}`,
+            canonicalDescription: `${c.name}: ${c.appearance}`,
+            referenceImageKey: c.referenceImagePath ?? null,
+          })),
+          environments: [],
+          props: [],
+        },
+        shot: {
+          shotId: `scene_${scene.id}`,
+          clipId: `clip_${scene.id}`,
+          shotIndex: scene.index,
+          narrationLine: scene.narration,
+          visualSummary: scene.visualPrompt,
+          requestedCameraMove: scene.camera,
+          requestedDurationSec: niche.sceneSeconds,
+          chainedFromPreviousLastFrame: scene.continuesPrevious,
+        },
+        persistToDb: true,
+      })
+    : null;
 
   // The scene as last sent to Muse; a declined step rewrites it (see withRewrite).
   let shot = scene;
@@ -496,13 +539,15 @@ export async function produceScene(sceneId: string) {
         const drawn = await withRewrite(shot, niche, "image", (s) =>
           withRetry("keyframe", () =>
             provider.generateImage({
-              prompt: buildKeyframePrompt({
-                scene: s,
-                niche,
-                characters: onScreen,
-                board: reference.board,
-                placeReference: !!project.referenceImagePath,
-              }),
+              prompt: dnaTraceForShot
+                ? dnaTraceForShot.keyframePacket.normalizedPrompt
+                : buildKeyframePrompt({
+                    scene: s,
+                    niche,
+                    characters: onScreen,
+                    board: reference.board,
+                    placeReference: !!project.referenceImagePath,
+                  }),
               aspectRatio: project.aspectRatio,
               referenceImage: reference.image,
             }),
@@ -534,14 +579,18 @@ export async function produceScene(sceneId: string) {
       const made = await withRewrite(shot, niche, "video", (s) =>
         withRetry("video", () =>
           provider.generateVideo({
-            prompt: buildVideoPrompt({
-              scene: s,
-              niche,
-              characters: onScreen,
-              speaker: cast.length === 1 && niche.format === "story" ? cast[0] : undefined,
-            }),
+            prompt: dnaTraceForShot
+              ? dnaTraceForShot.videoPacket.normalizedPrompt
+              : buildVideoPrompt({
+                  scene: s,
+                  niche,
+                  characters: onScreen,
+                  speaker: cast.length === 1 && niche.format === "story" ? cast[0] : undefined,
+                }),
             aspectRatio: project.aspectRatio,
-            durationSeconds: niche.sceneSeconds,
+            durationSeconds: dnaTraceForShot
+              ? dnaTraceForShot.videoPacket.format.durationSec
+              : niche.sceneSeconds,
             firstFrame,
           }),
         ),
@@ -550,7 +599,7 @@ export async function produceScene(sceneId: string) {
       return saveFile(`${prefix}${made.result.ext}`, made.result.data);
     };
     let clipPath = await makeClip();
-    if (niche.format === "ambient") {
+    if (niche.format === "ambient" || pinnedDna?.dna.camera.params.lockedTripodOnly) {
       // Sequential on purpose: each attempt is a new Muse clip, made only if the last one moved.
       // These are Muse calls and ffmpeg runs, not DB queries.
       for (let attempt = 1; ; attempt++) {

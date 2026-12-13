@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v6 Multi-Project Batch Campaign & Honest Verified Quota Estimate",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "6.0",
+      "type": "string",
+      "const": "6.0"
+    },
+    "batchId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceMode": {
+      "type": "string",
+      "enum": [
+        "ONE_DNA_MULTIPLE_SCRIPTS",
+        "MULTI_CHANNEL_PROFILES",
+        "CSV_IMPORT",
+        "JSON_IMPORT",
+        "APPROVED_SCRIPTS_TEMPLATE"
+      ]
+    },
+    "status": {
+      "default": "DRAFT",
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "RUNNING",
+        "PAUSED",
+        "COMPLETED",
+        "CANCELLED"
+      ]
+    },
+    "priority": {
+      "default": 50,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "items": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "orderIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "priority": {
+            "default": 50,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "channelProfileSlug": {
+            "default": "default-channel",
+            "type": "string"
+          },
+          "dnaTemplateId": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scriptText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isApprovedScript": {
+            "default": true,
+            "type": "boolean"
+          },
+          "targetDurationSec": {
+            "default": 30,
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "aspectRatio": {
+            "default": "9:16",
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1"
+            ]
+          },
+          "providerProfileId": {
+            "default": "muse2api:muse-spark-v1.5",
+            "type": "string"
+          },
+          "status": {
+            "default": "QUEUED",
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "PLANNING",
+              "PLAN_READY",
+              "GENERATING",
+              "QUOTA_PAUSED",
+              "PAUSED",
+              "RENDERING",
+              "QC_PENDING",
+              "QC_REJECTED",
+              "COMPLETED",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "linkedProjectId": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "linkedLifecycleId": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "renderJobId": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qaEvaluationId": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outputArtifactKey": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errorMessage": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stateHistory": {
+            "default": [
+              "QUEUED"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "itemId",
+          "orderIndex",
+          "priority",
+          "title",
+          "channelProfileSlug",
+          "dnaTemplateId",
+          "scriptText",
+          "isApprovedScript",
+          "targetDurationSec",
+          "aspectRatio",
+          "providerProfileId",
+          "status",
+          "linkedProjectId",
+          "linkedLifecycleId",
+          "renderJobId",
+          "qaEvaluationId",
+          "outputArtifactKey",
+          "errorMessage",
+          "stateHistory"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "quotaEstimates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "providerProfileId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "totalItems": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "estimatedKeyframeRequests": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "estimatedVideoClipRequests": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "totalRequestedVideoSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "verifiedMaxClipDurationSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "verifiedDefaultConcurrency": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "estimatedSerialWallMinutes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "quotaModel": {
+            "type": "string"
+          },
+          "assumedDailyProductionCapacityUsed": {
+            "default": false,
+            "type": "boolean",
+            "const": false
+          },
+          "paidServiceAutoEnabled": {
+            "default": false,
+            "type": "boolean",
+            "const": false
+          },
+          "honestQuotaAdvisory": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "providerProfileId",
+          "totalItems",
+          "estimatedKeyframeRequests",
+          "estimatedVideoClipRequests",
+          "totalRequestedVideoSeconds",
+          "verifiedMaxClipDurationSec",
+          "verifiedDefaultConcurrency",
+          "estimatedSerialWallMinutes",
+          "quotaModel",
+          "assumedDailyProductionCapacityUsed",
+          "paidServiceAutoEnabled",
+          "honestQuotaAdvisory"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "completed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "queued": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "paused": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "cancelled": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "percentComplete": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "total",
+        "completed",
+        "queued",
+        "paused",
+        "cancelled",
+        "failed",
+        "percentComplete"
+      ],
+      "additionalProperties": false
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "batchId",
+    "name",
+    "sourceMode",
+    "status",
+    "priority",
+    "items",
+    "quotaEstimates",
+    "progress",
+    "createdAt",
+    "updatedAt"
+  ],
+  "additionalProperties": false
+}

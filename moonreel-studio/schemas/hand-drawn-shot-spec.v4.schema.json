@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel Multilingual Hand-Drawn Style Engine Shot Schema v4.0",
+  "type": "object",
+  "properties": {
+    "shotNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "sourceNarration": {
+      "type": "string"
+    },
+    "language": {
+      "default": "vi",
+      "type": "string"
+    },
+    "aspectRatio": {
+      "default": "9:16",
+      "type": "string",
+      "enum": [
+        "9:16",
+        "16:9",
+        "1:1"
+      ]
+    },
+    "suggestedDurationSec": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 15
+    },
+    "semanticTurnType": {
+      "type": "string",
+      "enum": [
+        "hook_paradox",
+        "argument_turn",
+        "causal_change",
+        "concrete_example",
+        "conclusion_payoff"
+      ]
+    },
+    "visualMetaphor": {
+      "type": "object",
+      "properties": {
+        "relationCategory": {
+          "type": "string",
+          "enum": [
+            "competition",
+            "cost_drain",
+            "verification",
+            "choice_decision",
+            "risk_pressure",
+            "growth_compounding",
+            "transformation"
+          ]
+        },
+        "metaphorSummary": {
+          "type": "string"
+        },
+        "spatialLayout": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relationCategory",
+        "metaphorSummary",
+        "spatialLayout"
+      ],
+      "additionalProperties": false
+    },
+    "onPaperKeyword": {
+      "type": "object",
+      "properties": {
+        "keywordText": {
+          "type": "string"
+        },
+        "placementZone": {
+          "type": "string",
+          "enum": [
+            "upper_left",
+            "upper_right",
+            "side_margin",
+            "beside_object",
+            "none"
+          ]
+        },
+        "maxFrameHeightRatio": {
+          "default": 0.1,
+          "type": "number",
+          "minimum": 0.04,
+          "maximum": 0.12
+        },
+        "requiresDeterministicLayerFallback": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "keywordText",
+        "placementZone",
+        "maxFrameHeightRatio",
+        "requiresDeterministicLayerFallback"
+      ],
+      "additionalProperties": false
+    },
+    "captionSafeZone": {
+      "type": "object",
+      "properties": {
+        "bottomReservedRatio": {
+          "default": 0.15,
+          "type": "number",
+          "minimum": 0.12,
+          "maximum": 0.22
+        },
+        "verifiedArtworkClear": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "bottomReservedRatio",
+        "verifiedArtworkClear"
+      ],
+      "additionalProperties": false
+    },
+    "imagePrompt": {
+      "type": "string",
+      "minLength": 20
+    },
+    "textFreeSafeImagePrompt": {
+      "type": "string",
+      "minLength": 20
+    },
+    "motionPrompt": {
+      "type": "string",
+      "minLength": 20
+    },
+    "entityAccuracyNote": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shotNumber",
+    "sourceNarration",
+    "language",
+    "aspectRatio",
+    "suggestedDurationSec",
+    "semanticTurnType",
+    "visualMetaphor",
+    "onPaperKeyword",
+    "captionSafeZone",
+    "imagePrompt",
+    "textFreeSafeImagePrompt",
+    "motionPrompt",
+    "entityAccuracyNote"
+  ],
+  "additionalProperties": false
+}

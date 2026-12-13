@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel Decoupled Reusable Visual Style Preset Schema v3.0",
+  "type": "object",
+  "properties": {
+    "visualFamilySlug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previewPaletteHexes": {
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
+    },
+    "visualOverrides": {
+      "type": "object",
+      "properties": {
+        "visualFamilySlug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secondaryHybridFamilySlug": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aspectRatio": {
+          "default": "9:16",
+          "type": "string",
+          "enum": [
+            "9:16",
+            "16:9"
+          ]
+        },
+        "mediumDescriptor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixedCanvasHex": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "textureRealismMode": {
+          "default": "natural_optical_grain",
+          "type": "string",
+          "enum": [
+            "flat_2d_ink",
+            "wax_crayon_paper",
+            "stylized_3d_cel",
+            "natural_optical_grain",
+            "swiss_vector_ui"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "colorAndLightingOverrides": {
+      "type": "object",
+      "properties": {
+        "colorTemperature": {
+          "default": "neutral",
+          "type": "string",
+          "enum": [
+            "warm",
+            "neutral",
+            "cool"
+          ]
+        },
+        "contrastProfile": {
+          "default": "balanced_natural",
+          "type": "string",
+          "enum": [
+            "high_key",
+            "low_key",
+            "balanced_natural",
+            "flat_graphic"
+          ]
+        },
+        "paletteHexAnchors": {
+          "default": [],
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        },
+        "maxSaturatedAccentCount": {
+          "default": 3,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "lightingSetup": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "cameraOverrides": {
+      "type": "object",
+      "properties": {
+        "allowedShotSizes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "extreme_wide",
+              "wide",
+              "medium",
+              "close_up",
+              "macro_insert",
+              "pov"
+            ]
+          }
+        },
+        "allowedCameraMoves": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "lockedTripodOnly": {
+          "default": false,
+          "type": "boolean"
+        },
+        "horizonAnd180AxisLock": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "motionOverrides": {
+      "type": "object",
+      "properties": {
+        "motionRegime": {
+          "default": "articulated_character_action",
+          "type": "string",
+          "enum": [
+            "minimal_stillness",
+            "anchored_pose_parallax",
+            "articulated_character_action",
+            "stepped_on_twos",
+            "deterministic_spring_code"
+          ]
+        },
+        "targetOpticalFlowRange": {
+          "default": [
+            0.15,
+            2.5
+          ],
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "i2vPromptSubtractionEnabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "physicalRealismCheck": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "typographyOverrides": {
+      "type": "object",
+      "properties": {
+        "captionPolicy": {
+          "default": "soft_srt_only",
+          "type": "string",
+          "enum": [
+            "soft_srt_only",
+            "burned_satori_captions",
+            "kinetic_hero_typography",
+            "no_captions"
+          ]
+        },
+        "bottomSafeZoneRatio": {
+          "default": 0.15,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.4
+        },
+        "minHookFontPx1080": {
+          "default": 84,
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 220
+        },
+        "minBodyFontPx1080": {
+          "default": 48,
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 160
+        },
+        "minContrastRatio": {
+          "default": 7,
+          "type": "number",
+          "minimum": 3,
+          "maximum": 21
+        }
+      },
+      "additionalProperties": false
+    },
+    "generationOverrides": {
+      "type": "object",
+      "properties": {
+        "defaultProviderId": {
+          "default": "muse2api",
+          "type": "string"
+        },
+        "workflowMode": {
+          "default": "muse_keyframe_first",
+          "type": "string",
+          "enum": [
+            "muse_keyframe_first",
+            "stickman_mode_a",
+            "stickman_mode_b",
+            "code_motion_deterministic",
+            "comfyui_flf2v",
+            "stock_broll_hybrid"
+          ]
+        },
+        "fallbackProviderIds": {
+          "default": [
+            "code-motion"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "surgicalSingleVariableRetryMax": {
+          "default": 2,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "requiredRules": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameter": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "eq",
+              "neq",
+              "gte",
+              "lte",
+              "between",
+              "in",
+              "not_in",
+              "must_include"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "ruleId",
+          "parameter",
+          "operator",
+          "value",
+          "statement"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "prohibitedCharacteristics": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "visualFamilySlug",
+    "previewPaletteHexes",
+    "visualOverrides",
+    "colorAndLightingOverrides",
+    "cameraOverrides",
+    "motionOverrides",
+    "typographyOverrides",
+    "generationOverrides",
+    "requiredRules",
+    "prohibitedCharacteristics"
+  ],
+  "additionalProperties": false
+}

@@ -141,6 +141,24 @@ With several characters in a shot, their reference images are laid side by side 
 ### Parsing chat replies
 muse2api scrapes the chat answer from the DOM while it streams, so a reply can contain a truncated draft followed by the final JSON. `parseScript` scans every balanced `{…}` block (string-aware) and keeps the last one that validates against the schema.
 
+### Studio modules
+
+The optional modules (Video Intelligence, Video DNA, Director, post-production, QA; see
+[STUDIO_MODULES.md](STUDIO_MODULES.md)) reuse this database, queue and worker:
+
+- **Code:** `src/lib/{video-intelligence,video-dna,director,generation,postproduction,qa,orchestration}`; tables in
+  `src/db/schema-*.ts`, created by the same `pnpm db:push`.
+- **Queues:** `reference-analyze`, `generation-execute`, `canonical-production-lifecycle` and `batch-item-execute`,
+  registered by `src/worker/handlers.ts` next to the core queues. On start the worker resumes lifecycles and
+  generation jobs that were interrupted mid-run.
+- **Canonical production:** one lifecycle row per video holds a checkpoint after every stage (plan, keyframes,
+  clips, render, Hard QC), so a restart never resubmits finished Muse tasks. It waits for approval before spending
+  quota and becomes `COMPLETED` only after QA and the release gate pass.
+- **Core flow hooks:** when a project is pinned to an approved DNA version, `generateScript` adds the DNA's rules to
+  the script prompt and `produceScene` compiles each scene's prompt from them. Unpinned projects are unchanged.
+- **Analyzer:** `services/video-analyzer/` (Python, vendors rea-video) is run as a child process with a minimal
+  environment (`src/lib/python.ts`).
+
 ## 4. Limits and how they are handled
 
 | Limit | Handling |

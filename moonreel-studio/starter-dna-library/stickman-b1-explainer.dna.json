@@ -1,0 +1,509 @@
+{
+  "bundleFormat": "moonreel-video-dna-bundle",
+  "bundleVersion": "3.0",
+  "exportedAt": "2026-12-09T09:15:00Z",
+  "template": {
+    "slug": "stickman-b1-explainer",
+    "name": "Stickman B1 Minimalist Finance & Productivity Explainer",
+    "description": "Clean #FDFDFC off-white canvas, geometric stick-figure acting, 3-5s semantic beats, and locked tripod framing for high-retention vertical explainers.",
+    "hierarchyLevel": "GENRE",
+    "genreSlug": "education",
+    "subgenreSlug": "finance-productivity",
+    "maturity": "APPROVED_PRODUCTION",
+    "lifecycleStatus": "APPROVED"
+  },
+  "version": {
+    "versionNumber": 1,
+    "changeSummary": "Official v1.0 IP-sanitized starter Video DNA bundle",
+    "checksumSha256": "6f827afc918fc33c8f4bae9cf3563c3c0e6b1065544b92eb2bbbc689b857a0ec",
+    "sixteenLayers": {
+      "schemaVersion": "3.0",
+      "content": {
+        "requiredRules": [
+          {
+            "ruleId": "content-no-ip",
+            "parameter": "content.abstractionBoundary",
+            "operator": "eq",
+            "value": "zero_reference_ip_retained",
+            "statement": "Retain zero characters, dialogue, audio, or branding from reference videos."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Original topic",
+          "Original case studies",
+          "Localized cultural idioms"
+        ],
+        "prohibitedCharacteristics": [
+          "Copied dialogue",
+          "Copied creator catchphrases",
+          "Third-party trademarks"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.9,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "domainSlug": "nonfiction-knowledge",
+          "mainGenreSlug": "education",
+          "subgenreSlug": "finance-productivity",
+          "microgenreSlug": "general",
+          "targetAudienceRegister": "educational_explainer",
+          "abstractionBoundary": "zero_reference_ip_retained"
+        }
+      },
+      "narrative": {
+        "requiredRules": [
+          {
+            "ruleId": "narrative-hook-3s",
+            "parameter": "narrative.hookDeadlineSec",
+            "operator": "lte",
+            "value": 3,
+            "statement": "Opening hook must establish visual and verbal tension within 3.0 seconds."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Number of supporting examples (2–4)",
+          "Closing question vs summary takeaway"
+        ],
+        "prohibitedCharacteristics": [
+          "Slow throat-clearing intro",
+          "Unstructured rambling"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.85,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "narrativeFormat": "voiceover_monologue",
+          "hookDeadlineSec": 3,
+          "beatStructure": [
+            "golden_hook",
+            "context_setup",
+            "core_mechanism",
+            "hero_payoff",
+            "clean_close"
+          ],
+          "payoffWindowRatio": [
+            0.68,
+            0.9
+          ]
+        }
+      },
+      "emotion": {
+        "requiredRules": [],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Warm curiosity",
+          "Urgent warning",
+          "Calm insight"
+        ],
+        "prohibitedCharacteristics": [
+          "Flat monotone pacing without payoff peak"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.8,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "primaryMood": "curiosity_and_clarity",
+          "tensionCurve": "curiosity_to_aha",
+          "intensityFloor": 0.35,
+          "intensityPeak": 0.88
+        }
+      },
+      "visual": {
+        "requiredRules": [
+          {
+            "ruleId": "visual-aspect-lock",
+            "parameter": "visual.aspectRatio",
+            "operator": "eq",
+            "value": "9:16",
+            "statement": "All visual sheets, keyframes, and clips must lock to 9:16."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Scene metaphors",
+          "Foreground props"
+        ],
+        "prohibitedCharacteristics": [
+          "Mixed aspect ratio letterboxing",
+          "Mid-video style drift"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.86,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "visualFamilySlug": "stickman-2d",
+          "secondaryHybridFamilySlug": null,
+          "aspectRatio": "9:16",
+          "mediumDescriptor": "Clean minimalist 2D vector stickman animation with bold black ink linework on #FDFDFC off-white ground",
+          "fixedCanvasHex": "#FDFDFC",
+          "textureRealismMode": "natural_optical_grain"
+        }
+      },
+      "character": {
+        "requiredRules": [
+          {
+            "ruleId": "char-verbatim-lock",
+            "parameter": "character.verbatimDescriptorEnforcement",
+            "operator": "eq",
+            "value": true,
+            "statement": "Inject full verbatim character appearance descriptor into every keyframe prompt."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Channel-owned character cast",
+          "Pose and facial expression per beat"
+        ],
+        "prohibitedCharacteristics": [
+          "Reference video characters",
+          "Unplanned duplicate clones in a single frame"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.85,
+        "userOverrides": [],
+        "providerLimitations": [
+          {
+            "providerId": "muse2api",
+            "limitation": "POST /v1/videos accepts only 1 reference_image (First Frame).",
+            "workaround": "Composite multiple character sheets via Sharp into a single Keyframe image first.",
+            "severity": "workaround_required"
+          }
+        ],
+        "params": {
+          "presenceMode": "recurring_lead",
+          "maxCharactersPerShot": 2,
+          "strictAspectRatioReferenceLock": true,
+          "verbatimDescriptorEnforcement": true
+        }
+      },
+      "world": {
+        "requiredRules": [],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Original locations",
+          "Time of day"
+        ],
+        "prohibitedCharacteristics": [
+          "180-degree spatial axis flips within a continuous scene"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.8,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "settingArchetype": "grounded_cinematic_location",
+          "spatialContinuityLock": true,
+          "scaleLawEnforcement": true,
+          "environmentDensity": "focused_stage"
+        }
+      },
+      "colorAndLighting": {
+        "requiredRules": [],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Secondary prop accent hue"
+        ],
+        "prohibitedCharacteristics": [
+          "Strobing exposure flicker across consecutive clips"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.84,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "colorTemperature": "neutral",
+          "contrastProfile": "balanced_natural",
+          "paletteHexAnchors": [
+            "#141824",
+            "#D6B783"
+          ],
+          "maxSaturatedAccentCount": 3,
+          "lightingSetup": "Consistent directional key + subtle rim separation"
+        }
+      },
+      "camera": {
+        "requiredRules": [],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Alternating medium and close-up framing on key turns"
+        ],
+        "prohibitedCharacteristics": [
+          "Nauseating erratic zoom oscillation"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.84,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "allowedShotSizes": [
+            "wide",
+            "medium",
+            "close_up"
+          ],
+          "allowedCameraMoves": [
+            "static",
+            "slow_push_in",
+            "gentle_pan"
+          ],
+          "lockedTripodOnly": true,
+          "horizonAnd180AxisLock": true
+        }
+      },
+      "motion": {
+        "requiredRules": [],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Subject gesture direction",
+          "Secondary environmental motion"
+        ],
+        "prohibitedCharacteristics": [
+          "Impossible physics interactions",
+          "Frozen unintended dead frames"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.82,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "motionRegime": "articulated_character_action",
+          "targetOpticalFlowRange": [
+            0.12,
+            2.4
+          ],
+          "i2vPromptSubtractionEnabled": true,
+          "physicalRealismCheck": true
+        }
+      },
+      "timeline": {
+        "requiredRules": [
+          {
+            "ruleId": "timeline-shot-window",
+            "parameter": "timeline.shotDurationRangeSec",
+            "operator": "between",
+            "value": [
+              2.5,
+              10
+            ],
+            "statement": "Individual shot durations must stay within 2.5s–10.0s."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Total episode length scaled by scene count"
+        ],
+        "prohibitedCharacteristics": [
+          "Monotonous >12s unsplit talking holds in short-form vertical videos"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.88,
+        "userOverrides": [],
+        "providerLimitations": [
+          {
+            "providerId": "muse2api",
+            "limitation": "Single Muse video generation ceiling is 10 seconds.",
+            "workaround": "Split beats >10s into 5–8s match-cut shots.",
+            "severity": "workaround_required"
+          }
+        ],
+        "params": {
+          "targetTotalDurationSecRange": [
+            20,
+            60
+          ],
+          "medianShotDurationSec": 5,
+          "shotDurationRangeSec": [
+            3.5,
+            8
+          ],
+          "cutsPerMinuteRange": [
+            9,
+            20
+          ],
+          "masterClock": "voice"
+        }
+      },
+      "editing": {
+        "requiredRules": [
+          {
+            "ruleId": "edit-chain-cap",
+            "parameter": "editing.maxChainedContinuationShots",
+            "operator": "lte",
+            "value": 3,
+            "statement": "Never chain more than 3 consecutive last-frame continuations without a fresh keyframe."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Subtle dissolve at act break"
+        ],
+        "prohibitedCharacteristics": [
+          "1-frame white flash pops at cut seams"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.9,
+        "userOverrides": [],
+        "providerLimitations": [
+          {
+            "providerId": "muse2api",
+            "limitation": "No native --last-frame-image lock in muse2api HTTP.",
+            "workaround": "Use extractLastFrame continuation capped at MAX_CHAINED_SCENES = 3.",
+            "severity": "workaround_required"
+          }
+        ],
+        "params": {
+          "dominantTransitions": [
+            "hard_cut",
+            "match_cut"
+          ],
+          "maxChainedContinuationShots": 3,
+          "beatSyncCutting": true,
+          "holdLastFrameForVoiceoverPad": true
+        }
+      },
+      "voice": {
+        "requiredRules": [],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Narrator voice timbre",
+          "Vietnamese or English delivery"
+        ],
+        "prohibitedCharacteristics": [
+          "Robotic zero-breath wall-to-wall speech"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.83,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "voiceEnabled": true,
+          "speechDutyCycleRange": [
+            0.5,
+            0.78
+          ],
+          "targetWordsPerMinute": 145,
+          "strategicBreathPauseSec": 0.4,
+          "defaultLanguage": "Vietnamese"
+        }
+      },
+      "sound": {
+        "requiredRules": [
+          {
+            "ruleId": "sound-lufs",
+            "parameter": "sound.targetIntegratedLufs",
+            "operator": "between",
+            "value": [
+              -15,
+              -13
+            ],
+            "statement": "Master audio loudness must hit -14.0 LUFS ± 1.0 LU."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Royalty-cleared background track instrumentation"
+        ],
+        "prohibitedCharacteristics": [
+          "Copyrighted reference music",
+          "True peak clipping > -1.0 dBTP"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.92,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "musicRole": "bed_under_vo",
+          "bgmDuckLinearUnderVoice": 0.25,
+          "targetIntegratedLufs": -14,
+          "maxTruePeakDbtp": -1,
+          "cutAlignedSfxAccents": false
+        }
+      },
+      "typography": {
+        "requiredRules": [
+          {
+            "ruleId": "typo-contrast",
+            "parameter": "typography.minContrastRatio",
+            "operator": "gte",
+            "value": 7,
+            "statement": "On-screen captions and hooks must maintain >= 7.0:1 luminance contrast."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Accent highlight color on keyword"
+        ],
+        "prohibitedCharacteristics": [
+          "Captions overlapping character faces or cramped < 48px body text"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.9,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "captionPolicy": "soft_srt_only",
+          "bottomSafeZoneRatio": 0.15,
+          "minHookFontPx1080": 84,
+          "minBodyFontPx1080": 48,
+          "minContrastRatio": 7
+        }
+      },
+      "generation": {
+        "requiredRules": [],
+        "preferredRules": [],
+        "allowedVariations": [
+          "Muse default vs CPU Code Engine for B-mode/typography shots"
+        ],
+        "prohibitedCharacteristics": [
+          "Unbounded blind prompt retries"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.88,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "defaultProviderId": "muse2api",
+          "workflowMode": "muse_keyframe_first",
+          "fallbackProviderIds": [
+            "code-motion"
+          ],
+          "surgicalSingleVariableRetryMax": 2
+        }
+      },
+      "quality": {
+        "requiredRules": [
+          {
+            "ruleId": "qa-anti-clone",
+            "parameter": "quality.requireAntiCloneOriginality",
+            "operator": "eq",
+            "value": true,
+            "statement": "Every generated video must pass Anti-Clone Originality verification."
+          }
+        ],
+        "preferredRules": [],
+        "allowedVariations": [],
+        "prohibitedCharacteristics": [
+          "Black frame 0",
+          "Unverified IP leakage"
+        ],
+        "supportingEvidence": [],
+        "confidence": 0.95,
+        "userOverrides": [],
+        "providerLimitations": [],
+        "params": {
+          "minDnaAlignmentScore": 82,
+          "requireAntiCloneOriginality": true,
+          "maxAllowedBlackFrame0LuminanceFloor": 0.02,
+          "enforceZeroCharacterDuplication": true,
+          "enforceStrictAspectRatioMatch": true
+        }
+      }
+    }
+  },
+  "stylePreset": null
+}

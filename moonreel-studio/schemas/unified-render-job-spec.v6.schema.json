@@ -1,0 +1,614 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoonReel v6 Unified 10-Source Timeline Render Job Specification",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "default": "6.0",
+      "type": "string",
+      "const": "6.0"
+    },
+    "renderJobId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "projectId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "directorSessionId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dnaVersionId": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aspectRatio": {
+      "default": "16:9",
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ]
+    },
+    "qualityProfile": {
+      "default": "MASTER_1080P",
+      "type": "string",
+      "enum": [
+        "PREVIEW_DRAFT",
+        "STANDARD_720P",
+        "MASTER_1080P"
+      ]
+    },
+    "targetFps": {
+      "default": 30,
+      "anyOf": [
+        {
+          "type": "number",
+          "const": 24
+        },
+        {
+          "type": "number",
+          "const": 30
+        }
+      ]
+    },
+    "dnaProhibitsPanZoom": {
+      "default": false,
+      "type": "boolean"
+    },
+    "stockFootageEnabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "requiresCinematicAnimationOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "subtitles": {
+      "type": "object",
+      "properties": {
+        "embedSoftSubtitles": {
+          "default": true,
+          "type": "boolean"
+        },
+        "burnInSubtitles": {
+          "default": false,
+          "type": "boolean"
+        },
+        "fontSizePx": {
+          "default": 44,
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 96
+        }
+      },
+      "required": [
+        "embedSoftSubtitles",
+        "burnInSubtitles",
+        "fontSizePx"
+      ],
+      "additionalProperties": false
+    },
+    "branding": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "watermarkText": {
+          "default": "MoonReel Studio",
+          "type": "string"
+        },
+        "position": {
+          "default": "top_right",
+          "type": "string",
+          "enum": [
+            "top_right",
+            "top_left",
+            "bottom_right"
+          ]
+        },
+        "opacity": {
+          "default": 0.72,
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "enabled",
+        "watermarkText",
+        "position",
+        "opacity"
+      ],
+      "additionalProperties": false
+    },
+    "exportThumbnail": {
+      "default": true,
+      "type": "boolean"
+    },
+    "audioMixDna": {
+      "type": "object",
+      "properties": {
+        "targetIntegratedLufs": {
+          "default": -14,
+          "type": "number",
+          "minimum": -26,
+          "maximum": -9
+        },
+        "maxTruePeakDbtp": {
+          "default": -1,
+          "type": "number",
+          "maximum": 0
+        },
+        "bgmDuckUnderDialogueLinear": {
+          "default": 0.25,
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "normalizeLoudness": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "targetIntegratedLufs",
+        "maxTruePeakDbtp",
+        "bgmDuckUnderDialogueLinear",
+        "normalizeLoudness"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": [
+              "MUSE_VIDEO",
+              "COMFYUI_VIDEO",
+              "GENERATED_STILL_IMAGE",
+              "AUTHORIZED_STOCK_FOOTAGE",
+              "USER_UPLOADED_FOOTAGE",
+              "CODE_RENDERED_ANIMATION",
+              "EXISTING_AUDIO",
+              "VOICEOVER",
+              "MUSIC",
+              "SOUND_EFFECTS"
+            ]
+          },
+          "storageKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 8
+          },
+          "mimeType": {
+            "type": "string",
+            "minLength": 3
+          },
+          "durationSec": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          },
+          "width": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "height": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "characterTagIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stockAttribution": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "pexels",
+                      "pixabay",
+                      "local_curated_cc0"
+                    ]
+                  },
+                  "externalAssetId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "publicSourceUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "creatorName": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "creatorProfileUrl": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "licenseName": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "licenseUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "searchKeyword": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ownerAuthorizedForCinematicSubstitution": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "retrievedAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provider",
+                  "externalAssetId",
+                  "publicSourceUrl",
+                  "creatorName",
+                  "creatorProfileUrl",
+                  "licenseName",
+                  "licenseUrl",
+                  "searchKeyword",
+                  "ownerAuthorizedForCinematicSubstitution",
+                  "retrievedAt"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "assetId",
+          "sourceType",
+          "storageKey",
+          "sha256",
+          "mimeType",
+          "durationSec",
+          "width",
+          "height",
+          "characterTagIds",
+          "stockAttribution"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "visualTimeline": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chapterIndex": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "assetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": [
+              "MUSE_VIDEO",
+              "COMFYUI_VIDEO",
+              "GENERATED_STILL_IMAGE",
+              "AUTHORIZED_STOCK_FOOTAGE",
+              "USER_UPLOADED_FOOTAGE",
+              "CODE_RENDERED_ANIMATION"
+            ]
+          },
+          "sourceTrimInSec": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          },
+          "sourceTrimOutSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "timelineStartSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "timelineEndSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "isImportantNarrativeMoment": {
+            "default": false,
+            "type": "boolean"
+          },
+          "requestedPanZoom": {
+            "default": "NONE_LOCKED",
+            "type": "string",
+            "enum": [
+              "NONE_LOCKED",
+              "GENTLE_PUSH_IN",
+              "GENTLE_PULL_OUT",
+              "GENTLE_PAN_LR"
+            ]
+          },
+          "effectivePanZoom": {
+            "default": "NONE_LOCKED",
+            "type": "string",
+            "enum": [
+              "NONE_LOCKED",
+              "GENTLE_PUSH_IN",
+              "GENTLE_PULL_OUT",
+              "GENTLE_PAN_LR"
+            ]
+          },
+          "transitionIn": {
+            "default": "hard_cut",
+            "type": "string",
+            "enum": [
+              "hard_cut",
+              "dissolve",
+              "fade_black"
+            ]
+          },
+          "transitionDurationSec": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "fitStrategy": {
+            "default": "CONTAIN_PAD_SAFE",
+            "type": "string",
+            "enum": [
+              "CONTAIN_PAD_SAFE",
+              "BLURRED_BACKDROP_SAFE"
+            ]
+          },
+          "captionText": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "itemId",
+          "chapterIndex",
+          "assetId",
+          "sourceType",
+          "sourceTrimInSec",
+          "sourceTrimOutSec",
+          "timelineStartSec",
+          "timelineEndSec",
+          "isImportantNarrativeMoment",
+          "requestedPanZoom",
+          "effectivePanZoom",
+          "transitionIn",
+          "transitionDurationSec",
+          "fitStrategy",
+          "captionText"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "audioTracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "trackId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "LOCKED_NARRATION",
+              "EXISTING_NARRATION",
+              "VOICEOVER",
+              "DIALOGUE",
+              "NATIVE_PROVIDER_AUDIO",
+              "AMBIENCE",
+              "AMBIENT_SOUND",
+              "MUSIC",
+              "SOUND_EFFECTS",
+              "SFX",
+              "BACKGROUND_MUSIC"
+            ]
+          },
+          "sourceTrimInSec": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          },
+          "sourceTrimOutSec": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "timelineStartSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "gainLinear": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "duckUnderDialogue": {
+            "default": false,
+            "type": "boolean"
+          },
+          "isLockedNarration": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "trackId",
+          "assetId",
+          "role",
+          "sourceTrimInSec",
+          "sourceTrimOutSec",
+          "timelineStartSec",
+          "gainLinear",
+          "duckUnderDialogue",
+          "isLockedNarration"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dramaticSilences": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "windowId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "durationSec": {
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 6
+          },
+          "reason": {
+            "default": "Pre-payoff dramatic pause",
+            "type": "string"
+          }
+        },
+        "required": [
+          "windowId",
+          "startSec",
+          "durationSec",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "renderJobId",
+    "projectId",
+    "directorSessionId",
+    "dnaVersionId",
+    "title",
+    "aspectRatio",
+    "qualityProfile",
+    "targetFps",
+    "dnaProhibitsPanZoom",
+    "stockFootageEnabled",
+    "requiresCinematicAnimationOnly",
+    "subtitles",
+    "branding",
+    "exportThumbnail",
+    "audioMixDna",
+    "assets",
+    "visualTimeline",
+    "audioTracks",
+    "dramaticSilences"
+  ],
+  "additionalProperties": false
+}

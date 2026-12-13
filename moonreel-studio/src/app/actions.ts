@@ -42,6 +42,13 @@ import { pauseScenes } from "@/lib/production";
 import { SOUNDTRACK_KEY } from "@/lib/soundtrack";
 import { THUMBNAIL_STYLES } from "@/lib/thumbnail-styles";
 import { resolveKey, saveFile } from "@/lib/storage";
+import {
+  getDnaTemplate,
+  getNicheDnaProfile,
+  listDnaVersionsForTemplate,
+  pinProjectToApprovedDnaVersion,
+  upsertNicheDnaProfile,
+} from "@/lib/video-dna/crud";
 
 /** Largest cast a project (or a niche's default cast) can have. */
 const MAX_CAST = 8;
@@ -149,6 +156,48 @@ export async function saveNiche(id: string | null, formData: FormData) {
     }
     return row.id;
   });
+  // Save Channel DNA Profile settings when provided (100% backward-compatible)
+  if (formData.has("dnaDefaultGenreSlug") || formData.has("dnaDefaultWorkflow")) {
+    const existingDna = await getNicheDnaProfile(nicheId);
+    const compatIds = String(formData.get("dnaCompatibleTemplateIds") ?? "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const defTpl = String(formData.get("dnaDefaultTemplateId") ?? "").trim() || null;
+    const defPreset = String(formData.get("dnaDefaultStylePresetId") ?? "").trim() || null;
+    await upsertNicheDnaProfile({
+      ...existingDna,
+      nicheId,
+      defaultGenreSlug: String(formData.get("dnaDefaultGenreSlug") || existingDna.defaultGenreSlug),
+      defaultTemplateId: defTpl,
+      compatibleTemplateIds: compatIds.length ? compatIds : (defTpl ? [defTpl] : existingDna.compatibleTemplateIds),
+      defaultStylePresetId: defPreset,
+      defaultProductionWorkflow: (String(
+        formData.get("dnaDefaultWorkflow") || existingDna.defaultProductionWorkflow,
+      ) as typeof existingDna.defaultProductionWorkflow),
+      defaultAspectRatio: data.defaultAspectRatio,
+      defaultLanguage: data.language,
+      defaultProviderId: String(formData.get("dnaDefaultProviderId") || existingDna.defaultProviderId),
+      brandAssets: {
+        ...existingDna.brandAssets,
+        brandName: data.thumbnailBrand || existingDna.brandAssets.brandName,
+        accentHex: data.thumbnailAccent,
+        watermarkPolicy: (String(
+          formData.get("dnaWatermarkPolicy") || existingDna.brandAssets.watermarkPolicy,
+        ) as typeof existingDna.brandAssets.watermarkPolicy),
+      },
+      customMotionRestrictions: {
+        ...existingDna.customMotionRestrictions,
+        lockedTripodOnly: formData.get("dnaLockedTripodOnly") === "on",
+        maxChainedScenes: Number(formData.get("dnaMaxChainedScenes") ?? existingDna.customMotionRestrictions.maxChainedScenes) || 3,
+      },
+      defaultQualityThresholds: {
+        ...existingDna.defaultQualityThresholds,
+        minDnaAlignmentScore: Number(formData.get("dnaMinAlignmentScore") ?? existingDna.defaultQualityThresholds.minDnaAlignmentScore) || 82,
+      },
+    });
+  }
+
   if (id) {
     revalidatePath("/", "layout");
     redirect("/niches");
@@ -278,6 +327,29 @@ export async function createProject(formData: FormData) {
     }
     return project;
   });
+  // Pin exact immutable APPROVED/ACTIVE Video DNA version when selected or set as niche default
+  const chosenTplId = String(formData.get("dnaTemplateId") ?? "").trim();
+  const nicheDna = await getNicheDnaProfile(data.nicheId).catch(() => null);
+  const effTplId = chosenTplId || nicheDna?.defaultTemplateId || null;
+  if (effTplId) {
+    const tpl = await getDnaTemplate(effTplId);
+    if (tpl) {
+      const vers = await listDnaVersionsForTemplate(tpl.id);
+      const pinVer =
+        vers.find((v) => v.id === tpl.activeVersionId && (v.lifecycleStatus === "APPROVED" || v.lifecycleStatus === "ACTIVE")) ??
+        vers.find((v) => v.lifecycleStatus === "ACTIVE" || v.lifecycleStatus === "APPROVED");
+      if (pinVer) {
+        await pinProjectToApprovedDnaVersion({
+          projectId: row.id,
+          templateId: tpl.id,
+          versionId: pinVer.id,
+          nicheId: data.nicheId,
+          projectOverrides: { aspectRatioOverride: data.aspectRatio, customProhibitedCharacteristics: [] },
+        });
+      }
+    }
+  }
+
   await enqueueScript(row.id);
   redirect(`/projects/${row.id}`);
 }
