@@ -13,5 +13,5 @@ const rows = await db.query.scenes.findMany({
 const boss = await getBoss();
 const now = Date.now();
 await boss.insert(QUEUES.sceneProduce, rows.map((r, i) => ({ data: { sceneId: r.id } satisfies SceneProduceJob, startAfter: new Date(now + gap * (i + 1)) })));
-console.log(`queued ${rows.length} scenes, ${rows[0]?.index + 1}–${rows.at(-1)?.index + 1}`);
+console.log(`queued ${rows.length} scenes, ${(rows[0]?.index ?? 0) + 1}–${(rows.at(-1)?.index ?? 0) + 1}`);
 process.exit(0);
